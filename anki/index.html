@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>【1年2学期期末テスト範囲】歴史総合 一問一答</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F5F7FA; --sheet:#FFFFFF; --ink:#1F2A44; --sub:#56627A; --rule:#D6DCE6;
+  --marker:#FFE45C; --pink:#FFB3CF; --red:#D2283C; --redsheet:#E0404F; --navy:#2B3F7A;
+  color-scheme: light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#131825; --sheet:#1B2232; --ink:#E7EBF3; --sub:#A3ADC2; --rule:#323C52;
+    --marker:#6B5A12; --pink:#6B2A44; --red:#FF6B7A; --redsheet:#B8303E; --navy:#9DB2F0;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#131825; --sheet:#1B2232; --ink:#E7EBF3; --sub:#A3ADC2; --rule:#323C52;
+  --marker:#6B5A12; --pink:#6B2A44; --red:#FF6B7A; --redsheet:#B8303E; --navy:#9DB2F0;
+  color-scheme: dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+  font-size:16px;line-height:1.85;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;line-height:1.35;margin:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--navy);outline-offset:2px;border-radius:4px}
+
+/* header */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--sheet);border-bottom:1px solid var(--rule)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--sheet)}
+.bar{max-width:880px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:6px 16px}
+.brand{font-family:"Zen Old Mincho",serif;font-weight:900;font-size:.98rem;line-height:1.25;margin-right:auto;min-width:0}
+.brand small{display:block;font-family:inherit;font-weight:700;font-size:.68rem;color:var(--sub);letter-spacing:.02em}
+.sheetrow{max-width:880px;margin:0 auto;display:flex;justify-content:flex-end;padding:12px 16px 0}
+nav.tabs{max-width:880px;margin:0 auto;display:flex;gap:4px;padding:0 12px;overflow-x:auto}
+nav.tabs a{flex:1 0 auto;text-align:center;padding:10px 14px;text-decoration:none;color:var(--sub);font-weight:700;border-bottom:3px solid transparent}
+nav.tabs a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--red)}
+.iconbtn{border:1px solid var(--rule);background:transparent;border-radius:999px;padding:4px 12px;font-size:.85rem;cursor:pointer}
+
+main{max-width:880px;margin:0 auto;padding:24px 16px 80px}
+.view{display:none}.view.on{display:block}
+
+/* hero */
+.hero{padding:12px 0 24px}
+.hero h1{font-size:clamp(1.9rem,6vw,2.8rem);font-weight:900;letter-spacing:.02em}
+.hero h1 .yr{display:block;font-size:.5em;color:var(--sub);font-weight:700;letter-spacing:.1em}
+.hero p{color:var(--sub);max-width:36em;margin:.8em 0 0}
+
+/* red sheet */
+mark{background:linear-gradient(transparent 45%,var(--marker) 45%);color:inherit;padding:0 .1em;border-radius:2px}
+mark.p{background:linear-gradient(transparent 45%,var(--pink) 45%)}
+body.sheet mark{background:var(--redsheet);color:transparent;cursor:pointer;user-select:none}
+body.sheet mark.open{background:linear-gradient(transparent 45%,var(--marker) 45%);color:var(--red);font-weight:700}
+.sheetbtn[aria-pressed="true"]{background:var(--redsheet);color:#fff;border-color:var(--redsheet)}
+
+/* chapters */
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px;padding:0;list-style:none}
+.toc a{display:block;padding:6px 12px;border:1px solid var(--rule);border-radius:6px;text-decoration:none;color:var(--ink);font-size:.9rem;background:var(--sheet)}
+section.ch{background:var(--sheet);border:1px solid var(--rule);border-radius:10px;padding:24px 20px;margin-bottom:28px}
+section.ch > h2{font-size:1.5rem;font-weight:900}
+.pg{color:var(--sub);font-size:.85rem;margin:.2em 0 1em}
+.q{border-left:4px solid var(--red);padding:2px 0 2px 12px;margin:0 0 1.2em;font-weight:700}
+section.ch h3{font-size:1.1rem;margin:1.6em 0 .5em;padding-bottom:4px;border-bottom:1px dashed var(--rule)}
+section.ch ul{padding-left:1.2em;margin:.4em 0}
+section.ch li{margin:.25em 0}
+.box{border:1px solid var(--rule);border-radius:8px;padding:12px 14px;margin:1em 0;background:var(--paper)}
+.box b{color:var(--navy)}
+.sum{border:2px solid var(--ink);border-radius:8px;padding:14px 16px;margin-top:1.4em}
+.sum strong{font-family:"Zen Old Mincho",serif}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+.tw{overflow-x:auto}
+td,th{border:1px solid var(--rule);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--paper);white-space:nowrap}
+
+/* timeline */
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 20px}
+.chip{border:1px solid var(--rule);background:var(--sheet);border-radius:999px;padding:4px 12px;font-size:.88rem;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+ol.tl{list-style:none;margin:0;padding:0;position:relative}
+ol.tl::before{content:"";position:absolute;left:62px;top:6px;bottom:6px;width:2px;background:var(--rule)}
+.tl li{display:grid;grid-template-columns:56px 1fr;gap:18px;padding:8px 0;position:relative}
+.tl .y{font-family:"Zen Old Mincho",serif;font-weight:900;font-size:1.1rem;text-align:right}
+.tl li::after{content:"";position:absolute;left:57px;top:17px;width:12px;height:12px;border-radius:50%;background:var(--sheet);border:3px solid var(--c,var(--ink))}
+.tl .ev{background:var(--sheet);border:1px solid var(--rule);border-radius:8px;padding:8px 12px}
+.tl .tag{display:inline-block;font-size:.75rem;padding:0 8px;border-radius:999px;color:#fff;background:var(--c);margin-right:6px;vertical-align:2px}
+.tl .ev small{display:block;color:var(--sub);font-size:.85rem;line-height:1.6;margin-top:2px}
+.tl li.big .ev{border:2px solid var(--red)}
+.tl li.has .head{cursor:pointer;position:relative;padding-right:22px}
+.tl li.has .head::after{content:"";position:absolute;right:2px;top:.45em;width:7px;height:7px;border-right:2px solid var(--sub);border-bottom:2px solid var(--sub);transform:rotate(45deg);transition:transform .2s}
+.tl li.open .head::after{transform:rotate(-135deg);top:.7em}
+.tl .more{border-top:1px dashed var(--rule);margin-top:8px;padding-top:8px;font-size:.92rem;line-height:1.75}
+.tl .more ul{margin:0;padding-left:1.2em}
+.tl .more li{display:list-item;padding:0;margin:.15em 0}
+.tl .more li::after{content:none}
+.tl .tochap{display:inline-block;margin-top:6px;font-size:.85rem;color:var(--red);font-weight:700;text-decoration:none}
+
+/* cloze */
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
+select{font:inherit;color:var(--ink);background:var(--sheet);border:1px solid var(--rule);border-radius:6px;padding:6px 8px}
+.btn{border:1px solid var(--ink);background:var(--sheet);border-radius:6px;padding:6px 14px;cursor:pointer;font-weight:700}
+.btn.main{background:var(--ink);color:var(--paper)}
+ol.cloze{padding-left:1.6em;margin:0}
+ol.cloze li{background:var(--sheet);border:1px solid var(--rule);border-radius:8px;padding:10px 14px;margin:0 0 10px}
+.blank{display:inline-block;min-width:5em;border:none;border-bottom:2px solid var(--red);background:transparent;color:transparent;cursor:pointer;padding:0 .3em;margin:0 .15em;line-height:1.4;text-align:center}
+.blank.open{color:var(--red);font-weight:700}
+.chlabel{display:block;font-size:.78rem;color:var(--sub)}
+
+/* qa */
+.card{background:var(--sheet);border:1px solid var(--rule);border-radius:12px;padding:24px 20px;min-height:220px;display:flex;flex-direction:column}
+.card .meta{display:flex;justify-content:space-between;color:var(--sub);font-size:.85rem}
+.card .qq{font-size:1.2rem;font-weight:700;margin:18px 0;flex:1}
+.card .ans{font-family:"Zen Old Mincho",serif;font-size:1.5rem;font-weight:900;color:var(--red);min-height:1.6em;margin-bottom:16px}
+.card .ans small{display:block;font-family:"Zen Kaku Gothic New",sans-serif;font-size:.9rem;font-weight:400;color:var(--sub)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row .btn{flex:1;min-height:44px}
+.progress{height:6px;background:var(--rule);border-radius:3px;margin:16px 0 6px;overflow:hidden}
+.progress span{display:block;height:100%;background:var(--red);width:0;transition:width .3s}
+.stat{color:var(--sub);font-size:.88rem}
+.empty{text-align:center;padding:40px 0;color:var(--sub)}
+
+footer{text-align:center;color:var(--sub);font-size:.8rem;padding:24px 16px 40px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (max-width:520px){
+  section.ch{padding:18px 14px}
+  ol.tl::before{left:46px}
+  .tl li{grid-template-columns:42px 1fr;gap:16px}
+  .tl li::after{left:41px}
+  .tl .y{font-size:.95rem}
+}
+
+/* ===== まとめを見やすく（2026-12-02） ===== */
+#v-summary section.ch{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 112px);line-height:1.8}
+#v-summary section.ch > h2{padding-bottom:.35em;border-bottom:3px solid var(--red);display:block}
+#v-summary .pg{display:inline-block;background:var(--paper);border:1px solid var(--rule);border-radius:999px;padding:0 10px;margin:.7em 0 1em;font-size:.8rem}
+#v-summary section.ch h3{border-bottom:none;border-left:5px solid var(--navy);background:var(--paper);padding:6px 10px;border-radius:0 6px 6px 0;margin:1.8em 0 .7em;font-size:1.08rem}
+#v-summary section.ch ul{padding-left:1.25em}
+#v-summary section.ch li{margin:.45em 0}
+#v-summary section.ch li::marker{color:var(--red)}
+#v-summary .box{border-left:4px solid var(--navy)}
+#v-summary .tw{margin:.9em 0;border:1px solid var(--rule);border-radius:8px}
+#v-summary .tw table{font-size:.92rem;line-height:1.6}
+#v-summary .tw td,#v-summary .tw th{border-left:none;border-right:none;border-top:none;padding:8px 10px}
+#v-summary .tw tr:last-child td{border-bottom:none}
+#v-summary .tw tr:first-child th{background:var(--navy);color:var(--sheet)}
+#v-summary .tw td:first-child{font-weight:700}
+.totop{position:fixed;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);z-index:30;border:1px solid var(--rule);background:var(--sheet);color:var(--ink);border-radius:999px;padding:8px 14px;font-weight:700;font-size:.85rem;box-shadow:0 2px 10px rgba(0,0,0,.15);cursor:pointer;display:none}
+body.sum-on.scrolled .totop{display:block}
+@media (max-width:600px){
+  #v-summary .toc{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  #v-summary .toc a{height:100%;font-size:.85rem;padding:6px 10px}
+  #v-summary section.ch{padding:18px 14px;line-height:1.75}
+  #v-summary section.ch > h2{font-size:1.3rem}
+  /* 見出し行のある表はカードにする */
+  #v-summary .tw.cards{border:none;overflow:visible}
+  #v-summary table.cards,#v-summary table.cards tbody,#v-summary table.cards tr,#v-summary table.cards td{display:block;width:100%}
+  #v-summary table.cards tr:first-child{display:none}
+  #v-summary table.cards tr{border:1px solid var(--rule);border-radius:8px;margin:0 0 8px;overflow:hidden;background:var(--sheet)}
+  #v-summary table.cards td{border:none;padding:4px 12px}
+  #v-summary table.cards td:first-child{background:var(--paper);padding:6px 12px;font-size:1rem;border-bottom:1px solid var(--rule)}
+  #v-summary table.cards td:not(:first-child)::before{content:attr(data-label);display:block;font-size:.72rem;font-weight:700;color:var(--sub);margin-top:4px}
+  #v-summary table.cards td:last-child{padding-bottom:10px}
+}
+
+/* ===== 図・流れ図（2026-12-07） ===== */
+.fig{--a:#1F7A4D;--b:#2B6CB0;--c:#D2283C;--d:#7A5AD5;margin:1em 0}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .fig{--a:#5BD08F;--b:#7DB3F5;--c:#FF6B7A;--d:#B79CFF}}
+:root[data-theme="dark"] .fig{--a:#5BD08F;--b:#7DB3F5;--c:#FF6B7A;--d:#B79CFF}
+.fig svg{display:block;width:100%;max-width:560px;height:auto;margin:0 auto;background:var(--paper);border:1px solid var(--rule);border-radius:10px}
+.fig svg text{fill:var(--ink);font-size:12px;font-family:inherit}
+.fig svg .sub{fill:var(--sub);font-size:11px}
+.fig svg .lab{font-weight:700;font-size:12.5px}.fig svg .lab2{font-size:13px;font-weight:700}
+.fig svg .note{fill:var(--sub);font-size:11px;font-weight:700}
+.fig svg .gl{stroke:var(--rule);stroke-width:1}.fig svg .vl{stroke:var(--sub);stroke-width:1.2;stroke-dasharray:4 4}
+.fig figcaption{font-size:.84rem;color:var(--sub);text-align:center;margin-top:6px;line-height:1.6}
+#v-summary .fl{list-style:none;margin:1em 0;padding:0}
+#v-summary .fl li{position:relative;margin:0 0 22px;padding:8px 12px;border:1px solid var(--rule);border-left:6px solid var(--c,var(--navy));background:var(--sheet);border-radius:8px;line-height:1.65}
+#v-summary .fl li:not(:last-child)::after{content:"▼";position:absolute;left:50%;bottom:-21px;transform:translateX(-50%);color:var(--sub);font-size:.8rem;line-height:1}
+#v-summary .fl .t{display:inline-block;font-family:"Zen Old Mincho",serif;font-weight:900;margin-right:8px;color:var(--c,var(--navy))}
+#v-summary .fl small{display:block;color:var(--sub);font-size:.86rem;line-height:1.6}
+.cmp{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin:1em 0}
+.cmp .cb{border:1px solid var(--rule);border-radius:10px;padding:10px 12px;background:var(--paper);text-align:center;line-height:1.6}
+.cmp .cb.ng{border-color:var(--red)}
+.cmp .ar{text-align:center;font-weight:700;color:var(--red);font-size:.9rem;line-height:1.4}
+.cmp .ar small{display:block;color:var(--sub);font-weight:400}
+.cmp.two{grid-template-columns:1fr 1fr;align-items:stretch}
+.cmp.two .cb{text-align:left}
+.cmp.two .cb b.h{display:block;margin-bottom:4px;color:var(--navy)}
+.hub{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:1em 0}
+.hub div{border:1px solid var(--rule);border-radius:10px;padding:10px;background:var(--paper);text-align:center;line-height:1.5;font-size:.92rem}
+.hub div b{display:block;font-family:"Zen Old Mincho",serif;color:var(--red);font-size:1.02rem}
+.ansbox{margin:.4em 0 1em}
+.ansbox p{margin:.3em 0;padding:8px 12px;border-left:4px solid var(--red);background:var(--paper);border-radius:0 8px 8px 0}
+@media (max-width:480px){.cmp{grid-template-columns:1fr}.cmp .ar br{display:none}.cmp.two{grid-template-columns:1fr}}
+/* quiz */
+.qopts{display:grid;gap:10px;margin:14px 0}
+.qopt{text-align:left;padding:13px 15px;min-height:50px;border-radius:12px;border:1.5px solid var(--rule);background:var(--sheet);font-size:1rem;line-height:1.55;cursor:pointer;color:var(--ink)}
+.qopt.right{border-color:#1F9D5A;background:rgba(31,157,90,.16)}
+.qopt.bad{border-color:var(--red);background:rgba(210,40,60,.14)}
+.qlock .qopt{pointer-events:none}
+.qfb{font-weight:800;font-size:1.1rem;margin:4px 0}.qfb.ok{color:#1F9D5A}.qfb.ng{color:var(--red)}
+.qmiss{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px;text-align:left}
+.qmiss li{border:1px solid var(--rule);border-radius:8px;padding:8px 12px;background:var(--paper);font-size:.92rem;line-height:1.6}
+.qmiss b{display:block;color:var(--red)}
+.qbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+</style>
+<meta name="robots" content="noindex">
+</head>
+<body>
+<header class="top">
+  <div class="bar"><span class="brand"><small>【1年2学期期末テスト範囲】</small>歴史総合 一問一答</span></div>
+  <nav class="tabs" aria-label="ページ切り替え">
+    <a href="#qa">暗記カード</a>
+    <a href="#quiz">解く</a>
+  </nav>
+</header>
+<main>
+<!-- ===== 一問一答 ===== -->
+  <div class="view" id="v-qa">
+    <div class="hero"><h1><span class="yr">Q &amp; A</span>一問一答</h1>
+      <p>答えを確認したら「覚えた」か「もう一回」を選びます。「覚えた」の記録はこのブラウザに保存されます。</p></div>
+    <div class="tools">
+      <select id="qaCh" aria-label="単元を選ぶ"></select>
+      <select id="qaMode" aria-label="出題範囲">
+        <option value="todo">まだ覚えていない問題だけ</option>
+        <option value="all">すべての問題</option>
+      </select>
+      <select id="qaOrder" aria-label="出題順"><option value="rand">ランダム順</option><option value="seq">順番どおり</option></select>
+      <select id="qaDir" aria-label="出題の向き"><option value="fwd">問題 → 答え</option><option value="rev">答え → 問題（反対）</option></select>
+      <button class="btn" id="qaReset">記録をリセット</button>
+    </div>
+    <div id="qaBox"></div>
+    <div class="progress"><span id="qaBar"></span></div>
+    <div class="stat" id="qaStat"></div>
+  </div>
+
+  <!-- ===== 解く ===== -->
+  <div class="view" id="v-quiz">
+    <div class="hero"><h1><span class="yr">QUIZ</span>解く</h1>
+      <p>一問一答の問題を4択で解きます。選ぶとすぐに○×がわかり、間違えた問題はあとで解き直せます。</p></div>
+    <div class="tools"><select id="qzCh" aria-label="単元を選ぶ"></select></div>
+    <div id="qzBox"></div>
+  </div>
+
+
+  <!-- ===== 解く ===== -->
+  <div class="view" id="v-quiz">
+    <div class="hero"><h1><span class="yr">QUIZ</span>解く</h1>
+      <p>一問一答の問題を4択で解きます。選ぶとすぐに○×がわかり、間違えた問題はあとで解き直せます。</p></div>
+    <div class="tools"><select id="qzCh" aria-label="単元を選ぶ"></select></div>
+    <div id="qzBox"></div>
+  </div>
+
+</main>
+<footer>歴史総合 授業プリントをもとに作成した自習用の一問一答（<a href="../">まとめサイト</a>）</footer>
+<script>
+const CH = {
+  versailles:"ヴェルサイユ・ワシントン体制",
+  asia:"アジアのナショナリズム",
+  usa:"アメリカの繁栄とその陰",
+  crisis:"世界恐慌の時代",
+  fascism:"ファシズムの伸長",
+  nazi:"ナチスはなぜ支持された？",
+  chuka:"日中戦争への道",
+  taishu:"大衆の政治参加",
+  shohi:"消費社会と大衆文化"
+};
+
+
+const QA = [
+  ["versailles","第一次世界大戦の講和会議（1919年）を何という？","パリ講和会議"],
+  ["versailles","パリ講和会議に影響を与えた、ウィルソンの平和原則は？","十四か条"],
+  ["versailles","ドイツを厳しく罰することを主張したフランスの首相は？","クレマンソー"],
+  ["versailles","パリ講和会議に参加した日本の全権は？","西園寺公望"],
+  ["versailles","ヴェルサイユ条約でフランスに割譲された、鉄・石炭の産地は？","アルザス・ロレーヌ"],
+  ["versailles","ヴェルサイユ条約で非武装化された、ライン川沿いの地域は？","ラインラント"],
+  ["versailles","国際連盟の本部が置かれた都市は？","ジュネーヴ"],
+  ["versailles","国際連盟の議決方法は？","全会一致"],
+  ["versailles","国際連盟に参加しなかった、提唱国はどこ？","アメリカ","議会が孤立主義で反対"],
+  ["versailles","各民族が自分たちの政治体制を他国から干渉されずに決められるという考えは？","民族自決"],
+  ["versailles","戦勝国が東欧の独立国に期待した役割は？","ソ連（社会主義）に対する壁"],
+  ["versailles","ワシントン会議を提唱したアメリカ大統領は？","ハーディング"],
+  ["versailles","日英同盟の破棄を定めた条約は？","四か国条約"],
+  ["versailles","中国の門戸開放・機会均等を確認した条約は？","九か国条約"],
+  ["versailles","海軍軍備制限条約での英・米・日の主力艦保有比率は？","5：5：3"],
+  ["versailles","日本がワシントン会議の条約を受け入れた主な理由は？","財政難で、欧米と協調して孤立を避けたかったから"],
+  ["versailles","1928年、戦争を国際紛争解決の手段とすることを違法とした条約は？","不戦条約（パリ不戦条約）"],
+  ["asia","1910年、日本が朝鮮を植民地にしたできごとは？","韓国併合"],
+  ["asia","韓国併合後に置かれた統治機関は？","朝鮮総督府","初代総督は寺内正毅"],
+  ["asia","1919年、朝鮮で起きた独立を求める民衆運動は？","三・一独立運動"],
+  ["asia","1919年、北京大学の学生を中心に起きた中国の運動は？","五・四運動"],
+  ["asia","中国がパリ講和会議で返還を求めたが認められなかった地域の権益は？","山東半島"],
+  ["asia","1919年、令状なしの逮捕を認めたイギリスのインド統治法は？","ローラット法"],
+  ["asia","ガンディーの運動の方法を何という？","非暴力・不服従"],
+  ["asia","1930年、ガンディーが約360km歩いた抗議行動は？","塩の行進"],
+  ["asia","ガンディーが糸車を使って訴えたことは？","インドの伝統に基づく産業の復興と国産品の愛用"],
+  ["usa","WWⅠ後、アメリカは債務国から何へ転じた？","債権国"],
+  ["usa","ベルトコンベア方式で自動車を大量生産した会社は？","フォード社"],
+  ["usa","1920年代のアメリカで形成された社会を何という？","大衆消費社会"],
+  ["usa","アメリカ社会の中心とされた白人・アングロサクソン・プロテスタントの略称は？","WASP"],
+  ["usa","1924年に日本人などの移民を排斥した法律は？","移民法"],
+  ["usa","黒人を迫害した白人至上主義団体は？","KKK（クー・クラックス・クラン）"],
+  ["usa","密造酒やマフィアの台頭を招いた法律は？","禁酒法"],
+  ["crisis","1924年、賠償金支払いを緩和しアメリカ資本をドイツに貸した案は？","ドーズ案"],
+  ["crisis","世界恐慌のきっかけとなった株価暴落が起きた場所は？","ニューヨーク株式市場（ウォール街）"],
+  ["crisis","世界恐慌の主な原因は？","戦後の過剰な工場生産と行き過ぎた投機"],
+  ["crisis","1931年、賠償金・戦債の支払いを1年猶予した政策は？","フーヴァー＝モラトリアム"],
+  ["crisis","フランクリン＝ローズヴェルトの恐慌対策の総称は？","ニューディール政策"],
+  ["crisis","政府が農業生産や価格を調整した法律（AAA）は？","農業調整法"],
+  ["crisis","政府が企業の生産を統制した法律（NIRA）は？","全国産業復興法"],
+  ["crisis","ダム建設などの公共事業で失業者対策をした機関は？","TVA（テネシー川流域開発公社）"],
+  ["crisis","1935年、団結権・団体交渉権を認めた法律は？","ワグナー法"],
+  ["crisis","AAAとNIRAの共通点は？","政府が民間の経済活動に介入したこと（修正資本主義）"],
+  ["crisis","英仏が行った、植民地を囲い込み外に高関税をかける経済は？","ブロック経済"],
+  ["crisis","「持たざる国」とされた3か国は？","日本・ドイツ・イタリア"],
+  ["crisis","世界恐慌の失業率グラフで、最も失業率が高かった国は？","ドイツ"],
+  ["fascism","ナチスによるユダヤ人の大虐殺を何という？","ホロコースト","約600万人が犠牲"],
+  ["fascism","世界で最も民主的と言われた1919年のドイツの憲法は？","ヴァイマル憲法"],
+  ["fascism","ナチ党の正式名称は？","国民社会主義ドイツ労働者党"],
+  ["fascism","1923年、ヒトラーが失敗したクーデタは？","ミュンヘン一揆"],
+  ["fascism","ヒトラーが獄中で口述筆記した本は？","『わが闘争』"],
+  ["fascism","ナチ党が第1党になったのは何年の総選挙？","1932年"],
+  ["fascism","1933年、ナチスが共産党弾圧の口実にした事件は？","国会議事堂放火事件"],
+  ["fascism","立法権を内閣に委任し、一党独裁を確立した法律は？","全権委任法"],
+  ["fascism","全権委任法によって崩れた、モンテスキューの考えは？","三権分立"],
+  ["fascism","1934年、首相と大統領を兼ねたヒトラーの地位は？","総統（フューラー）"],
+  ["fascism","ヒトラーとムッソリーニの共通点は？","大勢の前で国民の支持を得た独裁者（民主主義の中から誕生）"],
+  ["nazi","資料2の工業生産で、1929〜1935年に一貫して伸びた国は？","ソ連"],
+  ["nazi","工業生産が1932年に1929年のほぼ半分まで落ち込んだ2国は？","アメリカ・ドイツ"],
+  ["nazi","1932年の総選挙でナチ党とともに議席を伸ばした政党は？","共産党"],
+  ["nazi","ナチ党の支持基盤だった層は？","中間層","のち労働者にも広がった"],
+  ["nazi","資本家や軍部がナチ党に期待した理由は？","共産党への対抗勢力になるから"],
+  ["nazi","世界恐慌のあと、ドイツの人々が期待した2つの政党は？","ナチ党と共産党"],
+  ["nazi","ヒトラーが政権をにぎるために排除した政党は？","共産党"],
+  ["nazi","「全ての国民が車を」と、ヒトラーが育成した産業と建設した高速道路網は？","フォルクスワーゲン（国民車）・アウトバーン"],
+  ["nazi","アウトバーン建設などの公共事業の目的は？","失業者を助けること"],
+  ["nazi","ナチスの宣伝大臣は？","ゲッベルス"],
+  ["nazi","政治指導者が特定の情報を大衆に伝え、行動を誘導することは？","プロパガンダ"],
+  ["nazi","ナチスが監視統制したメディアは？","ラジオ・新聞・出版・映画（全てのメディア）"],
+  ["nazi","ヒトラーのポスターが訴えたことは？","偉大さ・強さ"],
+  ["nazi","少女と交流するヒトラーの写真のねらいは？","ヒトラーのやさしさのアピール（宣伝効果）"],
+  ["nazi","ヒトラーが演説で大切にした方法は？","ごくわずかなポイントをスローガンのように繰り返す"],
+  ["nazi","ナチスが大衆の心をつかむために使った手段は？","写真・ラジオ・ポスターなどの宣伝と、演説"],
+  ["chuka","1912年、孫文を臨時大総統として成立した国は？","中華民国"],
+  ["chuka","清朝が滅亡するきっかけとなった1911年の革命は？","辛亥革命"],
+  ["chuka","革命を主導した孫文らが主導権を失ったあと、実権をにぎった人物は？","袁世凱"],
+  ["chuka","1919年、孫文が組織した政党は？","中国国民党"],
+  ["chuka","1921年、陳独秀が創立した政党は？","中国共産党","コミンテルン（ソ連）の支持"],
+  ["chuka","1924年、国民党と共産党が協力した体制は？","第1次国共合作"],
+  ["chuka","国民党と共産党が協力した理由は？","中国を統一するため、列強や軍閥に対抗する必要があったから"],
+  ["chuka","孫文の死後、国民党の指導権をにぎった人物は？","蒋介石"],
+  ["chuka","1926年、蒋介石が中国統一をめざして始めた軍事行動は？","北伐"],
+  ["chuka","1927年、蒋介石が共産党を弾圧した反共クーデタは？","上海クーデタ","第1次国共合作が崩壊"],
+  ["chuka","1928年、関東軍が爆殺した奉天軍閥の指導者は？","張作霖"],
+  ["chuka","日本に対抗するため南京国民政府に従った、張作霖の息子は？","張学良"],
+  ["chuka","1925年に成立し、1928年に実施された選挙制度は？","普通選挙（男子）"],
+  ["chuka","大戦景気で日本は債務国から何になった？","債権国"],
+  ["chuka","大戦後、ヨーロッパ商品が復活して起きた1920年の恐慌は？","戦後恐慌"],
+  ["chuka","関東大震災のあと取立てを猶予された手形は？","震災手形"],
+  ["chuka","震災手形が不良債権化して銀行に取り付け騒ぎが起きた恐慌は？","金融恐慌","1927年"],
+  ["chuka","金融恐慌のとき出された、支払いを猶予する命令は？","支払猶予令"],
+  ["chuka","1930年、井上財政で実施された政策は？","金輸出解禁（金本位制への復帰）"],
+  ["chuka","井上財政の財政方針は？","緊縮財政（と企業合理化）"],
+  ["chuka","金解禁と世界恐慌が重なって起きた不況は？","昭和恐慌"],
+  ["chuka","昭和恐慌で農村に起きたことは？","農作物価格の下落、生糸の輸出激減、繭価の暴落"],
+  ["chuka","英米日が補助艦の保有量を制限した1930年の条約は？","ロンドン海軍軍縮条約"],
+  ["chuka","ロンドン海軍軍縮条約を、軍部はどう批判した？","軟弱外交"],
+  ["chuka","1931年、関東軍が南満州鉄道を爆破した事件は？","柳条湖事件"],
+  ["chuka","柳条湖事件のあと、関東軍は爆破を誰の仕業とした？","中国軍"],
+  ["chuka","1932年に建国された、溥儀を執政とする国は？","満洲国"],
+  ["chuka","満洲国の執政となった清朝最後の皇帝は？","溥儀"],
+  ["chuka","満洲国のように、実際は他国に操られる政権を何という？","傀儡政権"],
+  ["chuka","満洲国のポスターが描いた「五族」の関係は？","日本・満洲・漢民族・朝鮮・蒙古が仲良く協力"],
+  ["chuka","満洲事変前の東大生の意識調査で、最も多かった回答は？","直ちに武力行使すべき（52％）"],
+  ["chuka","満洲国を認めなかった首相は？","犬養毅"],
+  ["chuka","1932年、海軍青年将校が犬養毅首相を暗殺した事件は？","五・一五事件"],
+  ["chuka","五・一五事件のあと、世論に押され満洲国を承認した内閣は？","斎藤実内閣"],
+  ["chuka","1936年、陸軍青年将校が首相官邸などを襲撃した事件は？","二・二六事件"],
+  ["chuka","五・一五事件と二・二六事件のあと、どうなった？","軍部の発言力が高まった"],
+  ["chuka","国際連盟が中国側の提訴を受けて派遣した調査団は？","リットン調査団"],
+  ["chuka","リットン報告は、日本の軍事行動を自衛と認めた？","認めなかった"],
+  ["chuka","リットン報告が提案した満洲の統治は？","中国の主権のもとでの自治政府"],
+  ["chuka","国際連盟総会で、日本軍の撤退を勧告する案の票数は？","42対1"],
+  ["chuka","日本が国際連盟を脱退した年は？","1933年"],
+  ["chuka","1937年7月、北京郊外で日中両軍が衝突した事件は？","盧溝橋事件"],
+  ["chuka","盧溝橋事件から本格化した戦争は？","日中戦争（1937〜45）"],
+  ["chuka","盧溝橋事件を日本の新聞はどう伝えた？","中国の不法射撃に日本軍が反撃した"],
+  ["chuka","1937年9月に成立した、中国の協力体制は？","第2次国共合作（抗日民族統一戦線）"],
+  ["chuka","中国が日本に強力に抵抗できた理由は？","①国民党と共産党の協力 ②米・英・ソが東南アジア経由で支援"],
+  ["chuka","米・英・ソが中国を支援した輸送路は？","援蒋ルート"],
+  ["chuka","国民政府の首都の移転順は？","南京 → 武漢 → 重慶"],
+  ["taishu", "19世紀半ば以降の欧米で、労働運動とともに活発になった運動は？", "社会主義運動"],
+  ["taishu", "男性の参政権が拡大して実現したものは？", "男性普通選挙"],
+  ["taishu", "1904年に成立した、女性参政権運動の組織は？", "国際女性参政権同盟"],
+  ["taishu", "総力戦となった大戦で、女性が動員された場所は？", "軍需産業など"],
+  ["taishu", "大戦後、英・米・独などで実現した平等な選挙は？", "性別を問わない普通選挙"],
+  ["taishu", "日露戦争の講和で得られず、民衆の不満を呼んだものは？", "賠償金"],
+  ["taishu", "大臣官邸や政府系の新聞社、警察署などが焼き打ちされた事件は？", "日比谷焼打ち事件"],
+  ["taishu", "史上はじめて大衆運動により内閣が倒れた政変は？", "大正政変"],
+  ["taishu", "大正政変の原因となった運動は？", "憲政擁護運動"],
+  ["taishu", "デモや暴動の中心となった、選挙権をもたない層は？", "下層の労働者"],
+  ["taishu", "1916年に民本主義を唱えた政治学者は？", "吉野作造"],
+  ["taishu", "吉野作造が唱えた、民衆のために政治をおこなう考えは？", "民本主義", "議会中心の政治を訴えた"],
+  ["taishu", "1918年、米価高騰に対して値上げ阻止の運動をおこした女性たちの県は？", "富山県"],
+  ["taishu", "全国で労働者が米穀商などを襲撃した騒動は？", "米騒動", "1918年"],
+  ["taishu", "米騒動で退陣した内閣の首相は？", "寺内正毅"],
+  ["taishu", "衆議院議員としてはじめて首相になった立憲政友会総裁は？", "原敬"],
+  ["taishu", "大衆が政治への影響力を増し、参政権の拡大が課題となった動きは？", "大正デモクラシー"],
+  ["taishu", "原内閣で、選挙人資格が直接国税10円以上から何円以上に引き下げられた？", "3円以上"],
+  ["taishu", "1924年に男性普通選挙を実現させた内閣の首相は？", "加藤高明"],
+  ["taishu", "憲政会・立憲政友会・革新倶楽部が結成したものは？", "護憲三派"],
+  ["taishu", "加藤内閣以後の約8年間続いた内閣の形は？", "政党内閣", "二大政党が交代"],
+  ["taishu", "立憲政友会と交代で政権を担当した政党は？", "憲政会（のち立憲民政党）"],
+  ["taishu", "政党内閣が終わるきっかけとなった1932年の事件は？", "五・一五事件"],
+  ["taishu", "1910年、社会主義運動が低迷するきっかけとなった事件は？", "大逆事件"],
+  ["taishu", "大戦中、労働運動がさかんになった背景は？", "工業化による労働者の増加とロシア革命の影響"],
+  ["taishu", "1922年、コミンテルンの指導でひそかに結成された政党は？", "日本共産党"],
+  ["taishu", "天皇制の廃止や私有財産制度の否定を目的とする結社を取り締まった法律は？", "治安維持法", "1925年"],
+  ["taishu", "平塚らいてうを中心に結成された女性の団体は？", "青鞜社"],
+  ["taishu", "市川房枝らを加えて結成された団体は？", "新婦人協会"],
+  ["taishu", "女性の政治集会への参加を禁じた法律は？", "治安警察法", "条文の廃止は1922年"],
+  ["taishu", "日本で女性の参政権が実現した年は？", "1945年"],
+  ["taishu", "1922年に創立された、部落解放運動の団体は？", "全国水平社"],
+  ["taishu", "全国水平社が解放をめざした人々は？", "被差別部落の人々"],
+  ["shohi", "アメリカで生まれ、人々の暮らしを変えた社会は？", "大衆消費社会"],
+  ["shohi", "大衆消費社会で暮らしに入り込んだ、大量生産の低価格品は？", "工業品や日用品"],
+  ["shohi", "都市部で増加した、専門職・事務職・販売員などの層は？", "中産階級（新中間層）"],
+  ["shohi", "画一化され、世界各地に広まった文化は？", "消費文化"],
+  ["shohi", "新聞・雑誌・映画・ラジオなどをまとめて何という？", "マスメディア"],
+  ["shohi", "マスメディアが強い影響を与えた、大衆の意見は？", "世論"],
+  ["shohi", "政府が宣伝や広報をさかんにおこなうようになった、きっかけの戦争は？", "第一次世界大戦"],
+  ["shohi", "大戦以降に進展し、農村から都市への人口流入を生んだものは？", "工業化"],
+  ["shohi", "東京と大阪のほか、日本本土に働き口を求めて渡ってきた人々の出身地は？", "朝鮮半島や中国"],
+  ["shohi", "定期的な給与（俸給）で生活する都市の新中間層の代表は？", "会社員"],
+  ["shohi", "事務員・タイピスト・電話交換手などとして働く女性を何という？", "職業婦人"],
+  ["shohi", "新中間層向けに建てられた住宅は？", "文化住宅"],
+  ["shohi", "1923年9月1日に起きた災害は？", "関東大震災"],
+  ["shohi", "関東大震災で「暴動をおこした」と流言をかけられた人々は？", "朝鮮人"],
+  ["shohi", "関東大震災の死者・不明者の数は？", "10万人をこえた"],
+  ["shohi", "震災後の東京で進められた大規模な事業は？", "都市計画"],
+  ["shohi", "震災後に流行した、若い女性のファッションを何という？", "モダンガール（モガ）"],
+  ["shohi", "モダンガールがファッションの影響を受けた国は？", "アメリカ"],
+  ["shohi", "東京や大阪で生まれ、1920年代後半に労働者も足を運んだ店は？", "百貨店"],
+  ["shohi", "1920年に就学率が99％をこえた教育は？", "義務教育"],
+  ["shohi", "1918年に制定された、高等教育に関する法令は？", "大学令"],
+  ["shohi", "日本の新聞に影響を与えた、横浜などで発行された英字新聞の発行者は？", "イギリス人"],
+  ["shohi", "新聞が結びついてさかんになった運動は？", "自由民権運動"],
+  ["shohi", "低価格な文学全集を何という？", "円本"],
+  ["shohi", "1924年以降、国産映画の本数が上回った相手は？", "アメリカ映画"],
+  ["shohi", "1925年にラジオ放送が始まった都市は？", "東京・大阪・名古屋"],
+  ["shohi", "1926年に設立された放送の組織は？", "日本放送協会（NHK）"],
+  ["shohi", "ラジオの受信契約数が100万件をこえた年は？", "1932年"],
+  ["shohi", "1893年に出された言論統制の法律は？", "出版法"],
+  ["shohi", "1909年に出された言論統制の法律は？", "新聞紙法"]
+];
+
+const $ = s => document.querySelector(s);
+const store = {
+  get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+};
+const shuffle = a => {a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc = s => s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+function chOptions(sel){
+  sel.innerHTML = `<option value="all">すべての単元</option>` +
+    Object.entries(CH).map(([k,v])=>`<option value="${k}">${v}</option>`).join("");
+}
+
+
+const VIEWS=["qa","quiz"];
+function route(){
+  const h=location.hash.slice(1), v=VIEWS.includes(h)?h:"qa";
+  document.querySelectorAll(".view").forEach(el=>el.classList.toggle("on",el.id==="v-"+v));
+  document.querySelectorAll("nav.tabs a").forEach(a=>{ if(a.getAttribute("href")==="#"+v) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",route);
+let known = new Set(store.get("rekiso-known",[]));
+let deck = [], pos = 0, revealed = false;
+function pool(){
+  const ch=$("#qaCh").value, mode=$("#qaMode").value;
+  return QA.map((q,i)=>i).filter(i=>(ch==="all"||QA[i][0]===ch)&&(mode==="all"||!known.has(i)));
+}
+function newDeck(){deck=$("#qaOrder").value==="seq"?pool():shuffle(pool()); pos=0; revealed=false; renderQA();}
+function renderQA(){
+  const ch=$("#qaCh").value;
+  const total = QA.filter(q=>ch==="all"||q[0]===ch).length;
+  const done = QA.filter((q,i)=>(ch==="all"||q[0]===ch)&&known.has(i)).length;
+  $("#qaBar").style.width = total? (done/total*100)+"%" : "0";
+  $("#qaStat").textContent = `覚えた問題 ${done} / ${total}`;
+  const box=$("#qaBox");
+  if(pos>=deck.length){
+    box.innerHTML = `<div class="card"><div class="empty">${deck.length? "このセットは終わりです。":"この範囲はすべて覚えました。"}<br><br>
+      <button class="btn main" id="qaAgain">${deck.length?"もう一周する":"すべての問題で復習する"}</button></div></div>`;
+    $("#qaAgain").onclick=()=>{ if(!deck.length) $("#qaMode").value="all"; newDeck(); };
+    return;
+  }
+  const i=deck[pos], [c,q,a,note]=QA[i], rev=$("#qaDir").value==="rev";
+  box.innerHTML = `<div class="card">
+    <div class="meta"><span>${CH[c]}</span><span>${pos+1} / ${deck.length}</span></div>
+    <div class="qq">${rev?"【答え】<br>"+esc(a):esc(q)}</div>
+    <div class="ans" aria-live="polite">${revealed? (rev?esc(q):esc(a))+(note?`<small>${esc(note)}</small>`:""):`<small>カードをタップで${rev?"問題":"答え"}を表示</small>`}</div>
+    <div class="row">${revealed
+      ? `<button class="btn" id="qaNo">もう一回</button><button class="btn main" id="qaYes">覚えた</button>`
+      : `<button class="btn main" id="qaShow">答えを見る</button>`}</div></div>`;
+  box.querySelector(".card").onclick=e=>{ if(e.target.closest("button")) return; revealed=!revealed; renderQA(); };
+  box.querySelector(".card").style.cursor="pointer";
+  if(revealed){
+    $("#qaYes").onclick=()=>{known.add(i); store.set("rekiso-known",[...known]); pos++; revealed=false; renderQA();};
+    $("#qaNo").onclick=()=>{deck.push(i); pos++; revealed=false; renderQA();};
+  } else $("#qaShow").onclick=()=>{revealed=true; renderQA();};
+}
+$("#qaCh").addEventListener("change",newDeck);
+$("#qaMode").addEventListener("change",newDeck);
+$("#qaOrder").addEventListener("change",newDeck);
+$("#qaDir").addEventListener("change",renderQA);
+$("#qaReset").addEventListener("click",()=>{ if(confirm("「覚えた」の記録をすべて消しますか？")){known=new Set(); store.set("rekiso-known",[]); newDeck();} });
+
+
+
+/* ---------- 解く（4択） ---------- */
+const QOVR=[["5：5：3",["5：3：3","10：6：4","5：5：5"]],["42対1",["40対3","42対2","1対42"]]];
+let qzWrong=new Set(store.get("rekiso-wrong",[]));
+let qz=null;
+const isYear=t=>/^\d{4}年$/.test(t);
+function qOptions(i){
+  const [c,q,a]=QA[i]; let ds;
+  const ov=QOVR.find(o=>a.startsWith(o[0]));
+  if(ov) ds=ov[1];
+  else if(isYear(a)){const y=+a.slice(0,4); ds=shuffle([-3,-2,-1,1,2,3]).slice(0,3).map(d=>(y+d)+"年");}
+  else{
+    const L=a.length;
+    const cand=[...new Set(QA.filter((x,j)=>j!==i&&!isYear(x[2])).map(x=>x[2]))].filter(t=>t!==a&&!t.includes(a)&&!a.includes(t));
+    ds=cand.map(t=>({t,s:Math.abs(t.length-L)/(L+6)+(QA.some(x=>x[2]===t&&x[0]===c)?0:.5)+Math.random()*.45}))
+      .sort((x,y)=>x.s-y.s).slice(0,3).map(x=>x.t);
+  }
+  return shuffle([{t:a,v:1},...ds.map(t=>({t,v:0}))]);
+}
+function qzStart(){
+  const ch=$("#qzCh").value;
+  const idx=QA.map((q,i)=>i).filter(i=>ch==="all"||QA[i][0]===ch);
+  const w=idx.filter(i=>qzWrong.has(i));
+  qz=null;
+  $("#qzBox").innerHTML=`<div class="card"><div class="meta"><span>${ch==="all"?"すべての単元":CH[ch]}</span><span>${idx.length}問</span></div>
+   <div class="qq">何問に挑戦しますか？</div>
+   <div class="row">${[10,20].filter(n=>n<idx.length).map(n=>`<button class="btn main" data-n="${n}">${n}問</button>`).join("")}<button class="btn main" data-n="0">全部（${idx.length}問）</button></div>
+   ${w.length?`<div class="row" style="margin-top:10px"><button class="btn" data-w="1">前に間違えた問題だけ（${w.length}問）</button></div>`:""}</div>`;
+}
+function qzRun(list){qz={items:list,i:0,score:0,miss:[]}; qzQ();}
+function qzQ(){
+  const box=$("#qzBox");
+  if(qz.i>=qz.items.length){
+    const n=qz.items.length;
+    box.innerHTML=`<div class="card" style="text-align:center"><div class="ans" style="font-size:2rem">${qz.score} / ${n}</div>
+    <p>${qz.score===n?"全問正解！":"正答率 "+Math.round(qz.score/n*100)+"％"}</p>
+    ${qz.miss.length?`<ul class="qmiss">${qz.miss.map(i=>`<li>${esc(QA[i][1])}<b>答え：${esc(QA[i][2])}</b></li>`).join("")}</ul>`:""}
+    <div class="qbtns">${qz.miss.length?'<button class="btn main" id="qzMiss">間違えた問題をもう一度</button>':""}<button class="btn" id="qzAgain">もう一回</button><button class="btn" id="qzBack">出題数を選びなおす</button></div></div>`;
+    if(qz.miss.length) $("#qzMiss").onclick=()=>qzRun(shuffle(qz.miss));
+    $("#qzAgain").onclick=()=>qzRun(shuffle(qz.items));
+    $("#qzBack").onclick=qzStart;
+    window.scrollTo(0,0); return;
+  }
+  const i=qz.items[qz.i], [c,q,a,note]=QA[i], opts=qOptions(i);
+  box.innerHTML=`<div class="progress"><span style="width:${qz.i/qz.items.length*100}%"></span></div>
+   <div class="card" id="qzCard"><div class="meta"><span>${CH[c]}</span><span>${qz.i+1} / ${qz.items.length}</span></div>
+   <div class="qq">${esc(q)}</div>
+   <div class="qopts">${opts.map((o,k)=>`<button class="qopt" data-k="${k}">${esc(o.t)}</button>`).join("")}</div>
+   <div id="qzFb"></div></div>`;
+  $("#qzCard").onclick=e=>{
+    const b=e.target.closest(".qopt"); if(!b||$("#qzCard").classList.contains("qlock")) return;
+    $("#qzCard").classList.add("qlock");
+    const o=opts[+b.dataset.k], ok=!!o.v;
+    $("#qzCard").querySelectorAll(".qopt").forEach((x,k)=>{if(opts[k].v)x.classList.add("right")});
+    if(ok){qz.score++; qzWrong.delete(i);} else {b.classList.add("bad"); qz.miss.push(i); qzWrong.add(i);}
+    store.set("rekiso-wrong",[...qzWrong]);
+    $("#qzFb").innerHTML=`<div class="qfb ${ok?"ok":"ng"}">${ok?"正解！":"不正解"}</div>${note?`<div class="stat">${esc(note)}</div>`:""}
+     <div class="qbtns"><button class="btn main" id="qzNext">${qz.i+1>=qz.items.length?"結果を見る":"次の問題へ"}</button></div>`;
+    $("#qzNext").onclick=()=>{qz.i++; qzQ(); window.scrollTo(0,0);};
+    $("#qzNext").scrollIntoView({block:"nearest"});
+  };
+}
+$("#qzBox").addEventListener("click",e=>{
+  const b=e.target.closest("button[data-n],button[data-w]"); if(!b) return;
+  const ch=$("#qzCh").value;
+  const idx=QA.map((q,i)=>i).filter(i=>ch==="all"||QA[i][0]===ch);
+  if(b.dataset.w) return qzRun(shuffle(idx.filter(i=>qzWrong.has(i))));
+  const n=+b.dataset.n, p=shuffle(idx); qzRun(n?p.slice(0,n):p);
+});
+$("#qzCh").addEventListener("change",qzStart);
+
+chOptions($("#qaCh")); chOptions($("#qzCh"));
+newDeck(); qzStart(); route();
+</script>
+</body>
+</html>
