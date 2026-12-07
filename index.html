@@ -751,6 +751,8 @@ body.sum-on.scrolled .totop{display:block}
         <option value="todo">まだ覚えていない問題だけ</option>
         <option value="all">すべての問題</option>
       </select>
+      <select id="qaOrder" aria-label="出題順"><option value="rand">ランダム順</option><option value="seq">順番どおり</option></select>
+      <select id="qaDir" aria-label="出題の向き"><option value="fwd">問題 → 答え</option><option value="rev">答え → 問題（反対）</option></select>
       <button class="btn" id="qaReset">記録をリセット</button>
     </div>
     <div id="qaBox"></div>
@@ -1318,7 +1320,7 @@ function pool(){
   const ch=$("#qaCh").value, mode=$("#qaMode").value;
   return QA.map((q,i)=>i).filter(i=>(ch==="all"||QA[i][0]===ch)&&(mode==="all"||!known.has(i)));
 }
-function newDeck(){deck=shuffle(pool()); pos=0; revealed=false; renderQA();}
+function newDeck(){deck=$("#qaOrder").value==="seq"?pool():shuffle(pool()); pos=0; revealed=false; renderQA();}
 function renderQA(){
   const ch=$("#qaCh").value;
   const total = QA.filter(q=>ch==="all"||q[0]===ch).length;
@@ -1332,14 +1334,16 @@ function renderQA(){
     $("#qaAgain").onclick=()=>{ if(!deck.length) $("#qaMode").value="all"; newDeck(); };
     return;
   }
-  const i=deck[pos], [c,q,a,note]=QA[i];
+  const i=deck[pos], [c,q,a,note]=QA[i], rev=$("#qaDir").value==="rev";
   box.innerHTML = `<div class="card">
     <div class="meta"><span>${CH[c]}</span><span>${pos+1} / ${deck.length}</span></div>
-    <div class="qq">${esc(q)}</div>
-    <div class="ans" aria-live="polite">${revealed? esc(a)+(note?`<small>${esc(note)}</small>`:""):""}</div>
+    <div class="qq">${rev?"【答え】<br>"+esc(a):esc(q)}</div>
+    <div class="ans" aria-live="polite">${revealed? (rev?esc(q):esc(a))+(note?`<small>${esc(note)}</small>`:""):`<small>カードをタップで${rev?"問題":"答え"}を表示</small>`}</div>
     <div class="row">${revealed
       ? `<button class="btn" id="qaNo">もう一回</button><button class="btn main" id="qaYes">覚えた</button>`
       : `<button class="btn main" id="qaShow">答えを見る</button>`}</div></div>`;
+  box.querySelector(".card").onclick=e=>{ if(e.target.closest("button")) return; revealed=!revealed; renderQA(); };
+  box.querySelector(".card").style.cursor="pointer";
   if(revealed){
     $("#qaYes").onclick=()=>{known.add(i); store.set("rekiso-known",[...known]); pos++; revealed=false; renderQA();};
     $("#qaNo").onclick=()=>{deck.push(i); pos++; revealed=false; renderQA();};
@@ -1347,6 +1351,8 @@ function renderQA(){
 }
 $("#qaCh").addEventListener("change",newDeck);
 $("#qaMode").addEventListener("change",newDeck);
+$("#qaOrder").addEventListener("change",newDeck);
+$("#qaDir").addEventListener("change",renderQA);
 $("#qaReset").addEventListener("click",()=>{ if(confirm("「覚えた」の記録をすべて消しますか？")){known=new Set(); store.set("rekiso-known",[]); newDeck();} });
 
 /* ---------- 初期化 ---------- */
