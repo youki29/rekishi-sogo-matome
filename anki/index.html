@@ -214,6 +214,15 @@ body.sum-on.scrolled .totop{display:block}
 .qmiss li{border:1px solid var(--rule);border-radius:8px;padding:8px 12px;background:var(--paper);font-size:.92rem;line-height:1.6}
 .qmiss b{display:block;color:var(--red)}
 .qbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.lslist{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.lslist li{border:1px solid var(--rule);border-radius:10px;background:var(--sheet);padding:10px 12px;line-height:1.6}
+.lslist .lq{font-weight:700}
+.lslist .la{margin-top:6px;display:block;width:100%;text-align:left;min-height:36px;padding:6px 10px;border-radius:8px;border:1px dashed var(--rule);background:var(--paper);color:var(--red);font:inherit;font-weight:700;cursor:pointer}
+.lslist .la.hid{color:transparent;background:var(--redsheet);border-style:solid;border-color:var(--redsheet);user-select:none}
+.lslist .la small{display:block;color:var(--sub);font-weight:400;font-size:.85rem}
+.lslist .la.hid small{color:transparent}
+.lslist .tag{font-size:.75rem;color:var(--sub);font-weight:400;margin-right:6px}
+#lsQ{padding:9px 12px;border-radius:8px;border:1px solid var(--rule);background:var(--sheet);color:var(--ink);font:inherit;flex:1 1 160px;min-width:0}
 </style>
 <meta name="robots" content="noindex">
 </head>
@@ -223,6 +232,7 @@ body.sum-on.scrolled .totop{display:block}
   <nav class="tabs" aria-label="ページ切り替え">
     <a href="#qa">暗記カード</a>
     <a href="#quiz">解く</a>
+    <a href="#list">一覧</a>
   </nav>
 </header>
 <main>
@@ -262,6 +272,19 @@ body.sum-on.scrolled .totop{display:block}
     <div id="qzBox"></div>
   </div>
 
+  <div class="view" id="v-list">
+    <div class="hero"><h1><span class="yr">LIST</span>一覧</h1>
+      <p>問題と答えの一覧です。答えは隠れていて、タップで1つずつ見られます。</p></div>
+    <div class="tools">
+      <select id="lsCh" aria-label="単元を選ぶ"></select>
+      <input id="lsQ" type="search" placeholder="キーワードで探す" aria-label="キーワードで探す">
+      <button class="btn" id="lsShow">全部見る</button>
+      <button class="btn" id="lsHide">全部隠す</button>
+      <button class="btn" id="lsSwap" aria-pressed="false">問題と答えを入れ替え</button>
+    </div>
+    <div class="stat" id="lsStat"></div>
+    <ol class="lslist" id="lsList"></ol>
+  </div>
 </main>
 <footer>歴史総合 授業プリントをもとに作成した自習用の一問一答（<a href="../">まとめサイト</a>）</footer>
 <script>
@@ -478,7 +501,7 @@ function chOptions(sel){
 }
 
 
-const VIEWS=["qa","quiz"];
+const VIEWS=["qa","quiz","list"];
 function route(){
   const h=location.hash.slice(1), v=VIEWS.includes(h)?h:"qa";
   document.querySelectorAll(".view").forEach(el=>el.classList.toggle("on",el.id==="v-"+v));
@@ -599,7 +622,20 @@ $("#qzBox").addEventListener("click",e=>{
 });
 $("#qzCh").addEventListener("change",qzStart);
 
-chOptions($("#qaCh")); chOptions($("#qzCh"));
+let lsOpen=new Set(), lsSwap=false;
+function renderList(){
+  const ch=$("#lsCh").value, kw=$("#lsQ").value.trim();
+  const idx=QA.map((q,i)=>i).filter(i=>(ch==="all"||QA[i][0]===ch)&&(!kw||(QA[i][1]+QA[i][2]+(QA[i][3]||"")).includes(kw)));
+  $("#lsStat").textContent=idx.length+"問";
+  $("#lsList").innerHTML=idx.map(i=>{const [c,q,a,n]=QA[i], front=lsSwap?a:q, back=lsSwap?q:a, hid=!lsOpen.has(i);
+    return `<li><div class="lq"><span class="tag">${i+1}｜${esc(CH[c])}</span>${esc(front)}</div><button class="la${hid?" hid":""}" data-i="${i}" aria-label="答えを見る">${esc(back)}${n&&!lsSwap?`<small>${esc(n)}</small>`:""}</button></li>`}).join("");
+}
+$("#lsList").addEventListener("click",e=>{const b=e.target.closest(".la"); if(!b) return; const i=+b.dataset.i; if(lsOpen.has(i)){lsOpen.delete(i);b.classList.add("hid")}else{lsOpen.add(i);b.classList.remove("hid")}});
+$("#lsCh").addEventListener("change",renderList); $("#lsQ").addEventListener("input",renderList);
+$("#lsShow").onclick=()=>{QA.forEach((x,i)=>lsOpen.add(i)); renderList();};
+$("#lsHide").onclick=()=>{lsOpen.clear(); renderList();};
+$("#lsSwap").onclick=e=>{lsSwap=!lsSwap; e.target.setAttribute("aria-pressed",lsSwap); lsOpen.clear(); renderList();};
+chOptions($("#qaCh")); chOptions($("#qzCh")); chOptions($("#lsCh")); renderList();
 newDeck(); qzStart(); route();
 </script>
 </body>
