@@ -172,6 +172,48 @@ body.sum-on.scrolled .totop{display:block}
   #v-summary table.cards td:not(:first-child)::before{content:attr(data-label);display:block;font-size:.72rem;font-weight:700;color:var(--sub);margin-top:4px}
   #v-summary table.cards td:last-child{padding-bottom:10px}
 }
+
+/* ===== 図・流れ図（2026-12-07） ===== */
+.fig{--a:#1F7A4D;--b:#2B6CB0;--c:#D2283C;--d:#7A5AD5;margin:1em 0}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .fig{--a:#5BD08F;--b:#7DB3F5;--c:#FF6B7A;--d:#B79CFF}}
+:root[data-theme="dark"] .fig{--a:#5BD08F;--b:#7DB3F5;--c:#FF6B7A;--d:#B79CFF}
+.fig svg{display:block;width:100%;max-width:560px;height:auto;margin:0 auto;background:var(--paper);border:1px solid var(--rule);border-radius:10px}
+.fig svg text{fill:var(--ink);font-size:12px;font-family:inherit}
+.fig svg .sub{fill:var(--sub);font-size:11px}
+.fig svg .lab{font-weight:700;font-size:12.5px}.fig svg .lab2{font-size:13px;font-weight:700}
+.fig svg .note{fill:var(--sub);font-size:11px;font-weight:700}
+.fig svg .gl{stroke:var(--rule);stroke-width:1}.fig svg .vl{stroke:var(--sub);stroke-width:1.2;stroke-dasharray:4 4}
+.fig figcaption{font-size:.84rem;color:var(--sub);text-align:center;margin-top:6px;line-height:1.6}
+#v-summary .fl{list-style:none;margin:1em 0;padding:0}
+#v-summary .fl li{position:relative;margin:0 0 22px;padding:8px 12px;border:1px solid var(--rule);border-left:6px solid var(--c,var(--navy));background:var(--sheet);border-radius:8px;line-height:1.65}
+#v-summary .fl li:not(:last-child)::after{content:"▼";position:absolute;left:50%;bottom:-21px;transform:translateX(-50%);color:var(--sub);font-size:.8rem;line-height:1}
+#v-summary .fl .t{display:inline-block;font-family:"Zen Old Mincho",serif;font-weight:900;margin-right:8px;color:var(--c,var(--navy))}
+#v-summary .fl small{display:block;color:var(--sub);font-size:.86rem;line-height:1.6}
+.cmp{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin:1em 0}
+.cmp .cb{border:1px solid var(--rule);border-radius:10px;padding:10px 12px;background:var(--paper);text-align:center;line-height:1.6}
+.cmp .cb.ng{border-color:var(--red)}
+.cmp .ar{text-align:center;font-weight:700;color:var(--red);font-size:.9rem;line-height:1.4}
+.cmp .ar small{display:block;color:var(--sub);font-weight:400}
+.cmp.two{grid-template-columns:1fr 1fr;align-items:stretch}
+.cmp.two .cb{text-align:left}
+.cmp.two .cb b.h{display:block;margin-bottom:4px;color:var(--navy)}
+.hub{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:1em 0}
+.hub div{border:1px solid var(--rule);border-radius:10px;padding:10px;background:var(--paper);text-align:center;line-height:1.5;font-size:.92rem}
+.hub div b{display:block;font-family:"Zen Old Mincho",serif;color:var(--red);font-size:1.02rem}
+.ansbox{margin:.4em 0 1em}
+.ansbox p{margin:.3em 0;padding:8px 12px;border-left:4px solid var(--red);background:var(--paper);border-radius:0 8px 8px 0}
+@media (max-width:480px){.cmp{grid-template-columns:1fr}.cmp .ar br{display:none}.cmp.two{grid-template-columns:1fr}}
+/* quiz */
+.qopts{display:grid;gap:10px;margin:14px 0}
+.qopt{text-align:left;padding:13px 15px;min-height:50px;border-radius:12px;border:1.5px solid var(--rule);background:var(--sheet);font-size:1rem;line-height:1.55;cursor:pointer;color:var(--ink)}
+.qopt.right{border-color:#1F9D5A;background:rgba(31,157,90,.16)}
+.qopt.bad{border-color:var(--red);background:rgba(210,40,60,.14)}
+.qlock .qopt{pointer-events:none}
+.qfb{font-weight:800;font-size:1.1rem;margin:4px 0}.qfb.ok{color:#1F9D5A}.qfb.ng{color:var(--red)}
+.qmiss{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px;text-align:left}
+.qmiss li{border:1px solid var(--rule);border-radius:8px;padding:8px 12px;background:var(--paper);font-size:.92rem;line-height:1.6}
+.qmiss b{display:block;color:var(--red)}
+.qbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}
 </style>
 </head>
 <body>
@@ -184,6 +226,7 @@ body.sum-on.scrolled .totop{display:block}
     <a href="#timeline">年表</a>
     <a href="#cloze">穴埋め</a>
     <a href="#qa">一問一答</a>
+    <a href="#quiz">解く</a>
   </nav>
 </header>
 
@@ -201,6 +244,8 @@ body.sum-on.scrolled .totop{display:block}
       <li><a href="#ch-usa">アメリカの繁栄とその陰</a></li>
       <li><a href="#ch-crisis">世界恐慌の時代</a></li>
       <li><a href="#ch-fascism">ファシズムの伸長</a></li>
+      <li><a href="#ch-nazi">ナチスはなぜ支持された？</a></li>
+      <li><a href="#ch-chuka">日中戦争への道</a></li>
     </ul>
 
     <section class="ch" id="ch-versailles">
@@ -424,6 +469,254 @@ body.sum-on.scrolled .totop{display:block}
         <li>領土の拡大</li>
       </ul>
     </section>
+
+    <section class="ch" id="ch-nazi">
+      <h2>ナチスはなぜ支持された？</h2>
+      <p class="pg">歴史総合 No.17 アプローチ①② ／ 教科書 p.120〜</p>
+      <p class="q">ドイツでは、なぜ独裁的な指導者が登場したのだろう？</p>
+
+      <h3>資料から読み取る</h3>
+      <div class="box"><b>資料1 各国の失業率</b><br>世界恐慌（<mark>1929</mark>）のあと、ドイツの失業率は急上昇し<mark>30％</mark>台に。アメリカは約25％。<br><b>Q3の答え</b>：<mark>世界恐慌（1929年）</mark>で<mark>失業率が上がった</mark>。年表の「1929 世界恐慌」→「1930 ナチ党が第2党」「1932 第1党」と重なる。</div>
+
+      <figure class="fig">
+<svg viewBox="0 0 460 290" role="img" aria-label="世界恐慌前後の工業生産の推移（1929年を100）。アメリカとドイツは1932年に約54まで落ち込み、イギリスは落ち込みが小さい" xmlns="http://www.w3.org/2000/svg">
+<line x1="40" x2="394" y1="256.0" y2="256.0" class="gl"/><text x="34" y="260.0" text-anchor="end" class="sub">40</text>
+<line x1="40" x2="394" y1="199.5" y2="199.5" class="gl"/><text x="34" y="203.5" text-anchor="end" class="sub">60</text>
+<line x1="40" x2="394" y1="143.0" y2="143.0" class="gl"/><text x="34" y="147.0" text-anchor="end" class="sub">80</text>
+<line x1="40" x2="394" y1="86.5" y2="86.5" class="gl"/><text x="34" y="90.5" text-anchor="end" class="sub">100</text>
+<line x1="40" x2="394" y1="30.0" y2="30.0" class="gl"/><text x="34" y="34.0" text-anchor="end" class="sub">120</text>
+<text x="40.0" y="272" text-anchor="middle" class="sub">1928</text>
+<text x="90.6" y="272" text-anchor="middle" class="sub">1929</text>
+<text x="141.1" y="272" text-anchor="middle" class="sub">1930</text>
+<text x="191.7" y="272" text-anchor="middle" class="sub">1931</text>
+<text x="242.3" y="272" text-anchor="middle" class="sub">1932</text>
+<text x="292.9" y="272" text-anchor="middle" class="sub">1933</text>
+<text x="343.4" y="272" text-anchor="middle" class="sub">1934</text>
+<text x="394.0" y="272" text-anchor="middle" class="sub">1935</text>
+<line x1="90.6" x2="90.6" y1="26" y2="256" class="vl"/><text x="90.6" y="22" text-anchor="middle" class="note">1929 世界恐慌</text>
+<line x1="292.9" x2="292.9" y1="26" y2="256" class="vl"/><text x="292.9" y="22" text-anchor="middle" class="note">1933 ヒトラー政権</text>
+<polyline points="40.0,102.3 90.6,86.5 141.1,108.3 191.7,132.3 242.3,133.1 292.9,119.8 343.4,89.9 394.0,70.7" fill="none" style="stroke:var(--b)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="40.0" cy="102.3" r="3.6" style="fill:var(--b)"/>
+<circle cx="90.6" cy="86.5" r="3.6" style="fill:var(--b)"/>
+<circle cx="141.1" cy="108.3" r="3.6" style="fill:var(--b)"/>
+<circle cx="191.7" cy="132.3" r="3.6" style="fill:var(--b)"/>
+<circle cx="242.3" cy="133.1" r="3.6" style="fill:var(--b)"/>
+<circle cx="292.9" cy="119.8" r="3.6" style="fill:var(--b)"/>
+<circle cx="343.4" cy="89.9" r="3.6" style="fill:var(--b)"/>
+<circle cx="394.0" cy="70.7" r="3.6" style="fill:var(--b)"/>
+<text x="402.0" y="72.7" class="lab" style="fill:var(--b)">イギリス</text>
+<polyline points="40.0,90.5 90.6,86.5 141.1,126.3 191.7,178.0 242.3,217.9 292.9,197.5 343.4,143.6 394.0,103.4" fill="none" style="stroke:var(--c)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="40.0" cy="90.5" r="3.6" style="fill:var(--c)"/>
+<circle cx="90.6" cy="86.5" r="3.6" style="fill:var(--c)"/>
+<circle cx="141.1" cy="126.3" r="3.6" style="fill:var(--c)"/>
+<circle cx="191.7" cy="178.0" r="3.6" style="fill:var(--c)"/>
+<circle cx="242.3" cy="217.9" r="3.6" style="fill:var(--c)"/>
+<circle cx="292.9" cy="197.5" r="3.6" style="fill:var(--c)"/>
+<circle cx="343.4" cy="143.6" r="3.6" style="fill:var(--c)"/>
+<circle cx="394.0" cy="103.4" r="3.6" style="fill:var(--c)"/>
+<text x="402.0" y="113.4" class="lab" style="fill:var(--c)">ドイツ</text>
+<polyline points="40.0,105.4 90.6,86.5 141.1,141.0 191.7,176.6 242.3,217.0 292.9,188.5 343.4,181.4 394.0,155.4" fill="none" style="stroke:var(--a)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="40.0" cy="105.4" r="3.6" style="fill:var(--a)"/>
+<circle cx="90.6" cy="86.5" r="3.6" style="fill:var(--a)"/>
+<circle cx="141.1" cy="141.0" r="3.6" style="fill:var(--a)"/>
+<circle cx="191.7" cy="176.6" r="3.6" style="fill:var(--a)"/>
+<circle cx="242.3" cy="217.0" r="3.6" style="fill:var(--a)"/>
+<circle cx="292.9" cy="188.5" r="3.6" style="fill:var(--a)"/>
+<circle cx="343.4" cy="181.4" r="3.6" style="fill:var(--a)"/>
+<circle cx="394.0" cy="155.4" r="3.6" style="fill:var(--a)"/>
+<text x="402.0" y="159.4" class="lab" style="fill:var(--a)">アメリカ</text>
+</svg>
+        <figcaption><b>資料2 工業生産の推移</b>（1929年＝100）。<br>ソ連（図には入りきらないので省略）だけは<mark>130 → 293</mark>と伸び続けた。</figcaption>
+      </figure>
+      <div class="box"><b>Q4の答え</b>：アメリカ（53.8）とドイツ（53.5）は<mark>1932年</mark>に1929年の<mark>約半分</mark>まで落ち込んだ。ドイツは<mark>1933年のヒトラー政権</mark>のあとで<mark>94</mark>（1935年）まで回復した。イギリスは落ち込みが小さく、ソ連は伸び続けた。</div>
+
+      <figure class="fig">
+<svg viewBox="0 0 460 290" role="img" aria-label="ドイツの国会選挙での得票率。ナチ党は2.6％から43.9％に増え、共産党も1932年11月まで増え、社会民主党は減った" xmlns="http://www.w3.org/2000/svg">
+<line x1="40" x2="394" y1="256.0" y2="256.0" class="gl"/><text x="34" y="260.0" text-anchor="end" class="sub">0%</text>
+<line x1="40" x2="394" y1="209.2" y2="209.2" class="gl"/><text x="34" y="213.2" text-anchor="end" class="sub">10%</text>
+<line x1="40" x2="394" y1="162.4" y2="162.4" class="gl"/><text x="34" y="166.4" text-anchor="end" class="sub">20%</text>
+<line x1="40" x2="394" y1="115.6" y2="115.6" class="gl"/><text x="34" y="119.6" text-anchor="end" class="sub">30%</text>
+<line x1="40" x2="394" y1="68.8" y2="68.8" class="gl"/><text x="34" y="72.8" text-anchor="end" class="sub">40%</text>
+<line x1="40" x2="394" y1="22.0" y2="22.0" class="gl"/><text x="34" y="26.0" text-anchor="end" class="sub">50%</text>
+<text x="40.0" y="272" text-anchor="middle" class="sub">1928.5</text>
+<text x="128.5" y="272" text-anchor="middle" class="sub">1930.9</text>
+<text x="217.0" y="272" text-anchor="middle" class="sub">1932.7</text>
+<text x="305.5" y="272" text-anchor="middle" class="sub">1932.11</text>
+<text x="394.0" y="272" text-anchor="middle" class="sub">1933.3</text>
+<polyline points="40.0,243.8 128.5,170.4 217.0,82.4 305.5,101.1 394.0,50.5" fill="none" style="stroke:var(--c)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="40.0" cy="243.8" r="3.6" style="fill:var(--c)"/>
+<circle cx="128.5" cy="170.4" r="3.6" style="fill:var(--c)"/>
+<circle cx="217.0" cy="82.4" r="3.6" style="fill:var(--c)"/>
+<circle cx="305.5" cy="101.1" r="3.6" style="fill:var(--c)"/>
+<circle cx="394.0" cy="50.5" r="3.6" style="fill:var(--c)"/>
+<text x="402.0" y="54.5" class="lab" style="fill:var(--c)">ナチ党</text>
+<polyline points="40.0,116.5 128.5,141.3 217.0,154.9 305.5,160.5 394.0,170.4" fill="none" style="stroke:var(--d)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="40.0" cy="116.5" r="3.6" style="fill:var(--d)"/>
+<circle cx="128.5" cy="141.3" r="3.6" style="fill:var(--d)"/>
+<circle cx="217.0" cy="154.9" r="3.6" style="fill:var(--d)"/>
+<circle cx="305.5" cy="160.5" r="3.6" style="fill:var(--d)"/>
+<circle cx="394.0" cy="170.4" r="3.6" style="fill:var(--d)"/>
+<text x="402.0" y="174.4" class="lab" style="fill:var(--d)">社民党</text>
+<polyline points="40.0,206.4 128.5,194.7 217.0,188.1 305.5,176.9 394.0,198.4" fill="none" style="stroke:var(--a)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="40.0" cy="206.4" r="3.6" style="fill:var(--a)"/>
+<circle cx="128.5" cy="194.7" r="3.6" style="fill:var(--a)"/>
+<circle cx="217.0" cy="188.1" r="3.6" style="fill:var(--a)"/>
+<circle cx="305.5" cy="176.9" r="3.6" style="fill:var(--a)"/>
+<circle cx="394.0" cy="198.4" r="3.6" style="fill:var(--a)"/>
+<text x="402.0" y="208.4" class="lab" style="fill:var(--a)">共産党</text>
+</svg>
+        <figcaption><b>資料3 国会の得票率</b>（ドイツ）。<br>支持を増やしているのは<mark>ナチ党</mark>と<mark>共産党</mark>（Q5の答え）。</figcaption>
+      </figure>
+
+      <div class="box"><b>資料4</b>：ナチ党の支持基盤は<mark>中間層</mark>にあったが、<mark>労働者</mark>にも支持を広げ、1932年の選挙で第1党に。この選挙では<mark>共産党</mark>も勢力を伸ばしたため、産業界（<mark>資本家</mark>）や<mark>軍部</mark>は共産党への<mark>対抗勢力</mark>としてナチ党に期待した。こうしてヒトラーは<mark>首相</mark>に任命された。</div>
+
+      <h3>誰が誰に期待したか</h3>
+      <div class="cmp two">
+        <div class="cb"><b class="h">ナチ党を支持・期待</b>・<mark>中間層</mark>（もともと支持）<br>・<mark>労働者</mark>・失業者にも広がる<br>・<mark>資本家</mark>・<mark>軍部</mark>（共産党への対抗勢力として）</div>
+        <div class="cb ng"><b class="h">共産党</b>・社会主義、平等を重視<br>・ソ連をめざす、団結・革命<br>・資本家や軍部が<mark>拡大を警戒</mark></div>
+      </div>
+
+      <h3>Q7 フローチャート</h3>
+      <ol class="fl">
+        <li style="--c:#D2283C"><span class="t">1929</span><mark>世界恐慌</mark>が発生<small>→ 政治や経済が<mark>マイナス</mark>に</small></li>
+        <li style="--c:#2B6CB0"><span class="t">人々</span><mark>ナチ党</mark>と<mark>共産党</mark>に期待</li>
+        <li style="--c:#C05621"><span class="t">資本家・軍部</span><mark>共産党</mark>の拡大を懸念（平等や革命がいや）→ ナチ党に期待</li>
+        <li style="--c:#4A4A4A"><span class="t">1933</span>ヒトラーは<mark>共産党</mark>を排除して<mark>政権を掌握</mark></li>
+      </ol>
+
+      <h3>アプローチ②：ナチスはどのように大衆の心をつかんだ？</h3>
+      <div class="hub">
+        <div><b>公共事業</b>アウトバーン・国民車</div>
+        <div><b>メディア統制</b>ラジオ・新聞・映画</div>
+        <div><b>ポスター</b>偉大さ・強さ</div>
+        <div><b>演説</b>繰り返し・身ぶり・間</div>
+        <div><b>写真</b>やさしさをアピール</div>
+      </div>
+      <div class="tw"><table>
+        <tr><th>資料</th><th>内容</th><th>ねらい</th></tr>
+        <tr><td>5</td><td><mark>フォルクスワーゲン</mark>（国民車）の創業と<mark>アウトバーン</mark>（高速道路網）の建設。「全ての国民が車を」</td><td>自動車産業の育成と<mark>公共事業</mark>の拡大 → <mark>失業者</mark>を助ける、豊かな暮らしを見せる</td></tr>
+        <tr><td>6</td><td>宣伝大臣<mark>ゲッベルス</mark>が、ラジオ・新聞・出版・映画まで<mark>全てのメディアを監視統制</mark></td><td><mark>プロパガンダ</mark>＝政治指導者が特定の情報を大衆に伝え、行動をある方向へ誘導すること</td></tr>
+        <tr><td>7</td><td>旗を掲げるヒトラーの<mark>ポスター</mark></td><td>ヒトラーの<mark>偉大さ・強さ</mark>を伝える</td></tr>
+        <tr><td>8</td><td>ヒトラーの演説：民衆の心に入るには、ごくわずかなポイントに絞り、スローガンのように<mark>繰り返す</mark></td><td>単純なことを何度も聞かせて記憶させる</td></tr>
+        <tr><td>9</td><td>少女と親しく交流するヒトラーの<mark>写真</mark></td><td>ヒトラーの<mark>やさしさ</mark>のアピール（宣伝効果が大きく、流通は止められなかった）</td></tr>
+      </table></div>
+      <div class="box"><b>Q10の答え</b>：<mark>写真・ラジオ・ポスター</mark>などで宣伝した。<mark>演説</mark>（繰り返し・身ぶり・間をとる）が上手かった。<br><b>Q7（アウトバーン）</b>：失業者を助けるため（公共事業は、ニューディールのTVAと同じ失業者対策）。</div>
+      <div class="sum"><strong>まとめ</strong><br>世界恐慌で失業者があふれたドイツで、ナチ党は<mark>中間層・労働者</mark>の支持を集めた。さらに<mark>資本家・軍部</mark>が<mark>共産党</mark>への対抗勢力として期待し、ヒトラーが首相になった。政権をにぎると<mark>公共事業</mark>と<mark>プロパガンダ</mark>（メディア統制・ポスター・演説・写真）で大衆の心をつかんだ。</div>
+    </section>
+
+    <section class="ch" id="ch-chuka">
+      <h2>日中戦争への道</h2>
+      <p class="pg">歴史総合 No.18 ／ 教科書 p.124–127</p>
+      <p class="q">日本はどのようにして中国との戦争に向かったのだろうか？</p>
+      <ol class="fl">
+        <li style="--c:#2B6CB0"><span class="t">1911–12</span>辛亥革命 → 中華民国<small>① 中国の統一</small></li>
+        <li style="--c:#2F855A"><span class="t">1924–28</span>国共合作 → 北伐 → 張作霖爆殺<small>① 中国の統一</small></li>
+        <li style="--c:#805AD5"><span class="t">1920年代</span>戦後恐慌 → 震災 → 金融恐慌 → 昭和恐慌<small>② 日本の変化</small></li>
+        <li style="--c:#C05621"><span class="t">1931–36</span>満洲事変 → 満洲国 → 国際連盟脱退 → 軍部の台頭<small>③ 日本の政治</small></li>
+        <li style="--c:#D2283C"><span class="t">1937–45</span>盧溝橋事件 → 日中戦争<small>④ 長期戦に</small></li>
+      </ol>
+
+      <h3>① 国民政府による中国の統一</h3>
+      <p class="q">国民政府による中国の統一は、どのような意味をもったのだろう？</p>
+      <ul>
+        <li>1900〜01 <mark>義和団戦争</mark>に敗北 → 清朝政府が本格的な改革を実施。しかし政府への不信が強まり、日露戦争などの影響で<mark>漢民族</mark>による革命運動が広がる</li>
+        <li>1911 <mark>辛亥革命</mark> → 1912 清朝が滅び、<mark>孫文</mark>を臨時大総統とする<mark>中華民国</mark>が成立</li>
+        <li>しかし革命を主導した人々は主導権を失い（<mark>袁世凱</mark>が実権をにぎる）、政治的混乱が続く。この不安定さをねらって、日本が<mark>二十一か条の要求</mark>を行った</li>
+      </ul>
+      <h3>第1次国共合作</h3>
+      <ul>
+        <li>1919 <mark>中国国民党</mark>の結成（<mark>孫文</mark>が組織）</li>
+        <li>1921 <mark>中国共産党</mark>の結成（<mark>陳独秀</mark>が創立。<mark>コミンテルン</mark>＝ソ連の支持）</li>
+        <li>1924〜27 <mark>第1次国共合作</mark></li>
+      </ul>
+      <div class="cmp">
+        <div class="cb"><b>国民党</b>（孫文）<br><b>共産党</b>（陳独秀）</div>
+        <div class="ar">← 協力 →<small>第1次国共合作<br>1924–27</small></div>
+        <div class="cb ng"><b>列強</b>（欧米・日）<br><b>軍閥</b>（張作霖など）</div>
+      </div>
+      <div class="ansbox">
+        <p><b>Q1 これまで中国が直面していた課題</b>：国内が<mark>分裂</mark>していて、<mark>列強や軍閥に対抗できない</mark>。</p>
+        <p><b>Q2 なぜ国民党と共産党は協力した？</b>：中国を<mark>統一</mark>するために、列強や軍閥に対抗しなければならないから。</p>
+      </div>
+      <h3>蒋介石の台頭</h3>
+      <ol class="fl">
+        <li style="--c:#2B6CB0"><span class="t">1925</span>孫文の死去 → 国民党では<mark>蒋介石</mark>が指導権をにぎる<small>資本家の支持／反共産主義</small></li>
+        <li style="--c:#2F855A"><span class="t">1926</span><mark>北伐</mark>（打倒軍閥）：蒋介石が軍事力を背景に中国統一をめざす</li>
+        <li style="--c:#D2283C"><span class="t">1927</span><mark>上海クーデタ</mark>（反共クーデタ）→ <mark>第1次国共合作の崩壊</mark></li>
+        <li style="--c:#C05621"><span class="t">1928</span><mark>張作霖爆殺事件</mark>：<mark>関東軍</mark>が奉天軍閥の張作霖を爆殺<small>日本は張作霖を利用して満洲での支配を強めようとしていた</small></li>
+        <li style="--c:#805AD5"><span class="t">1928</span>息子の<mark>張学良</mark>が、日本に対抗するため<mark>南京国民政府</mark>に従う（＝国民党による中国統一）</li>
+      </ol>
+      <div class="box">蒋介石の南京国民政府の統治が<mark>満洲</mark>にまで広がると、満洲の権益確保をねらう<mark>日本と対立</mark>した。</div>
+
+      <h3>② 1920年代の日本の変化</h3>
+      <p class="q">1920年代の日本は、どのように変化したのだろうか？</p>
+      <ul>
+        <li><b>政治</b>：<mark>普通選挙</mark>の実施（1925成立、1928実施）により、<mark>二大政党制</mark>が成立</li>
+        <li><b>外交</b>：<mark>ロンドン海軍軍縮条約</mark>（1930）… 英米日などが<mark>補助艦</mark>の保有量を制限 ⇒ 軍部は<mark>軟弱外交</mark>として批判</li>
+      </ul>
+      <h3>経済の流れ</h3>
+      <ol class="fl">
+        <li style="--c:#2F855A"><span class="t">大戦景気</span>大幅な<mark>輸出超過</mark>／<mark>債務国</mark>から<mark>債権国</mark>へ／<mark>在華紡</mark>などの対外投資・貸付が拡大／<mark>物価上昇</mark>・成金</li>
+        <li style="--c:#2B6CB0"><span class="t">1920</span><mark>戦後恐慌</mark><small>アジア市場にヨーロッパ商品が復活 → <mark>輸入超過</mark></small></li>
+        <li style="--c:#805AD5"><span class="t">1923</span><mark>関東大震災</mark><small><mark>震災手形</mark>の取立てを猶予する<mark>支払猶予令</mark></small></li>
+        <li style="--c:#C05621"><span class="t">1927</span><mark>金融恐慌</mark><small>不良債権化した震災手形 → 銀行への取り付け騒ぎ。支払猶予令と日銀の巨額融資で沈静化 → 一時回避だけ。<mark>重化学工業</mark>の競争力不足と震災後の輸入増で貿易収支は悪化</small></li>
+        <li style="--c:#4A4A4A"><span class="t">1930</span><mark>井上財政</mark>：<mark>金輸出解禁</mark>（金兌換・金本位制へ復帰）をめざし、<mark>緊縮</mark>財政と<mark>企業合理化</mark><small>欧米諸国と対等な地位をめざす／合理化 → 吸収合併 → 競争が激しくなる</small></li>
+        <li style="--c:#D2283C"><span class="t">1930</span><mark>昭和恐慌</mark>（金解禁 ＋ <mark>世界恐慌</mark>）<small>金解禁で円高 → 輸出減・輸入増<br>都市部：製品の価格暴落 → 倒産 → <mark>失業者</mark>が増加<br>農村部：農作物価格の下落、<mark>生糸</mark>の輸出激減 → <mark>繭価</mark>の暴落</small></li>
+      </ol>
+      <div class="ansbox">
+        <p><b>Q1 なぜ軍部はロンドン海軍軍縮条約を批判した？</b>：政治家は<mark>財政難</mark>のために軍縮を進めたが、軍部は<mark>満洲</mark>進出をねらい、軍備を保ちたかった（考え）。<br><small>補足：軍部や右翼は「天皇の統帥権を侵した」とも政府を攻撃した。</small></p>
+      </div>
+
+      <h3>③ 満洲事変と日本の政治</h3>
+      <p class="q">満洲事変を経て、日本の政治はどのように変わっただろうか？</p>
+      <ol class="fl">
+        <li style="--c:#D2283C"><span class="t">1931</span><mark>柳条湖事件</mark>：<mark>関東軍</mark>が<mark>南満州鉄道（満鉄）</mark>を爆破し、<mark>中国軍の仕業</mark>とする → 満洲事変</li>
+        <li style="--c:#C05621"><span class="t">1932</span><mark>満洲国</mark>建国：清朝最後の皇帝<mark>溥儀</mark>を<mark>執政</mark>とする<mark>傀儡政権</mark><small>首相<mark>犬養毅</mark>は満洲国を認めず</small></li>
+        <li style="--c:#805AD5"><span class="t">1932</span><mark>五・一五事件</mark>：海軍青年将校が犬養毅を暗殺<small><mark>斎藤実</mark>内閣（海軍出身）は世論に押され<mark>満洲国を承認</mark></small></li>
+        <li style="--c:#4A4A4A"><span class="t">1936</span><mark>二・二六事件</mark>：陸軍青年将校が首相官邸などを襲撃</li>
+      </ol>
+      <div class="box"><b>五・一五事件と二・二六事件</b> → <mark>軍部の発言力が高まる</mark></div>
+      <div class="ansbox">
+        <p><b>Q2 軍部の主張</b>：満洲事変は<mark>自衛</mark>のための行動で、<mark>自衛権</mark>の発動だから<mark>不戦条約</mark>の精神にも反しない。</p>
+        <p><b>Q3 「五族」のポスター</b>：<mark>日本・満洲・漢民族・朝鮮・蒙古</mark>が仲良く協力している関係（五族協和）として描く。</p>
+      </div>
+      <figure class="fig">
+<svg viewBox="0 0 460 190" role="img" aria-label="満洲事変前の東大生の意識調査。直ちに武力行使すべき52％、外交手段を尽くした後36％、武力行使すべきでない12％" xmlns="http://www.w3.org/2000/svg">
+<text x="4" y="22" class="lab2">直ちに武力行使すべき</text>
+<rect x="4" y="30" width="343" height="22" rx="4" style="fill:var(--c)"/><text x="355" y="47" class="lab" style="fill:var(--c)">52％</text>
+<text x="4" y="82" class="lab2">外交手段を尽くした後に武力行使すべき</text>
+<rect x="4" y="90" width="238" height="22" rx="4" style="fill:var(--b)"/><text x="250" y="107" class="lab" style="fill:var(--b)">36％</text>
+<text x="4" y="142" class="lab2">武力行使すべきでない</text>
+<rect x="4" y="150" width="79" height="22" rx="4" style="fill:var(--a)"/><text x="91" y="167" class="lab" style="fill:var(--a)">12％</text>
+</svg>
+        <figcaption><b>Q4</b> 1931年7月（満洲事変前）の東大生の意識調査。<br>「満蒙への武力行使は正当か？」→ 大衆は<mark>武力行使を支持</mark>する声が多かった（合計88％）。</figcaption>
+      </figure>
+
+      <h3>日本の国際的孤立</h3>
+      <div class="cmp two">
+        <div class="cb"><b class="h">日本の主張（ポスター）</b>五族が仲良く協力して建てた国（五族協和）</div>
+        <div class="cb ng"><b class="h">リットン報告書</b>満洲国は<mark>民族の自発的な独立運動によって成立したものではない</mark><br>→ Q5：ポスターと<mark>一致していない</mark></div>
+      </div>
+      <p><b>リットン調査団</b>の主な報告（1932）：</p>
+      <ul>
+        <li>満洲事変以降の日本の軍事行動を<mark>自衛とは認めない</mark></li>
+        <li>「満洲国」はその他の民族の自発的意思（独立運動）によって成立したものではない</li>
+        <li><mark>中国の主権</mark>のもとで満洲の<mark>自治政府</mark>樹立を提案</li>
+        <li>中国は、満洲における日本の<mark>利益を承認</mark></li>
+      </ul>
+      <p>⇒ 満洲国の正統性は認めないが、日本の権益を認めるなど<mark>双方の立場を尊重</mark>する内容。国際連盟の総会で、日本軍の<mark>撤退</mark>などを勧告する決議案が<mark>42対1</mark>で可決。→ <mark>1933 日本は国際連盟を脱退</mark>。</p>
+
+      <h3>④ 日中戦争はなぜ長期戦となったのか</h3>
+      <ol class="fl">
+        <li style="--c:#D2283C"><span class="t">1937.7</span><mark>盧溝橋事件</mark>：北京郊外で日中両軍が衝突 → <mark>日中戦争</mark>（1937–45）<small>日本の新聞：「中国の<mark>不法射撃</mark>により日本は<mark>反撃</mark>をした」と主張（Q6）</small></li>
+        <li style="--c:#2F855A"><span class="t">1937.9</span><mark>第2次国共合作</mark>＝<mark>抗日民族統一戦線</mark></li>
+        <li style="--c:#2B6CB0"><span class="t">首都</span><mark>南京</mark> → 武漢 → <mark>重慶</mark>に移転し、徹底抗戦（蒋介石）</li>
+      </ol>
+      <div class="ansbox">
+        <p><b>Q7 中国はなぜ日本に強力に抵抗できた？</b><br>① 中国内部：国民党と共産党が協力（<mark>抗日民族統一戦線</mark>）<br>② 物資：<mark>米・英・ソ</mark>が東南アジア経由で支援（<mark>援蒋ルート</mark>）</p>
+      </div>
+      <div class="sum"><strong>まとめ</strong><br>中国では<mark>蒋介石</mark>の国民政府が統一を進め、満洲の権益をねらう日本と対立した。不況のなかで<mark>軍部</mark>が力をつけ、<mark>満洲事変・満洲国</mark>へ。<mark>国際連盟を脱退</mark>して孤立した日本は、<mark>盧溝橋事件</mark>から<mark>日中戦争</mark>に進み、中国は<mark>国共合作</mark>と外国の支援で長く抵抗した。</div>
+    </section>
   </div>
 
   <!-- ===== 年表 ===== -->
@@ -464,8 +757,16 @@ body.sum-on.scrolled .totop{display:block}
     <div class="progress"><span id="qaBar"></span></div>
     <div class="stat" id="qaStat"></div>
   </div>
+
+  <!-- ===== 解く ===== -->
+  <div class="view" id="v-quiz">
+    <div class="hero"><h1><span class="yr">QUIZ</span>解く</h1>
+      <p>一問一答の問題を4択で解きます。選ぶとすぐに○×がわかり、間違えた問題はあとで解き直せます。</p></div>
+    <div class="tools"><select id="qzCh" aria-label="単元を選ぶ"></select></div>
+    <div id="qzBox"></div>
+  </div>
 </main>
-<footer>歴史総合 授業プリント（ヴェルサイユ体制〜ファシズム）をもとに作成した自習用まとめ</footer>
+<footer>歴史総合 授業プリント（ヴェルサイユ体制〜日中戦争）をもとに作成した自習用まとめ</footer>
 
 <script>
 const CH = {
@@ -473,7 +774,9 @@ const CH = {
   asia:"アジアのナショナリズム",
   usa:"アメリカの繁栄とその陰",
   crisis:"世界恐慌の時代",
-  fascism:"ファシズムの伸長"
+  fascism:"ファシズムの伸長",
+  nazi:"ナチスはなぜ支持された？",
+  chuka:"日中戦争への道"
 };
 
 /* ---------- 年表データ ---------- */
@@ -511,8 +814,33 @@ const TL = [
   [1934,"ドイツ","ヒトラーが総統に","首相＋大統領"],
   [1935,"アメリカ","ワグナー法","団結権・団体交渉権の容認"],
   [1936,"ドイツ","ラインラント進駐","ヴェルサイユ体制を無視して膨張"],
-  [1939,"世界","第二次世界大戦の勃発","",1]
-];
+  [1939,"世界","第二次世界大戦の勃発","",1],
+  [1900,"日本・朝鮮・中国","義和団戦争（〜1901）","敗北した清朝が本格的な改革へ"],
+  [1911,"日本・朝鮮・中国","辛亥革命","漢民族による革命運動 → 清朝が滅亡へ",1],
+  [1912,"日本・朝鮮・中国","中華民国の成立","孫文が臨時大総統。のち袁世凱が実権をにぎり混乱が続く"],
+  [1919,"日本・朝鮮・中国","中国国民党の結成","孫文が組織"],
+  [1920,"日本・朝鮮・中国","戦後恐慌","大戦後、ヨーロッパ商品が復活して輸入超過に"],
+  [1921,"日本・朝鮮・中国","中国共産党の結成","陳独秀が創立（コミンテルンの支持）"],
+  [1923,"日本・朝鮮・中国","関東大震災","震災手形の取立てを猶予する支払猶予令"],
+  [1924,"日本・朝鮮・中国","第1次国共合作（〜1927）","列強や軍閥に対抗し、中国を統一するため",1],
+  [1925,"日本・朝鮮・中国","孫文の死去","国民党では蒋介石が指導権をにぎる"],
+  [1925,"日本・朝鮮・中国","普通選挙法の成立","1928年に実施。二大政党制が成立"],
+  [1926,"日本・朝鮮・中国","北伐","蒋介石が軍事力を背景に中国統一をめざす"],
+  [1927,"日本・朝鮮・中国","上海クーデタ","蒋介石の反共クーデタ → 第1次国共合作の崩壊"],
+  [1927,"日本・朝鮮・中国","金融恐慌","震災手形が不良債権化し、銀行に取り付け騒ぎ"],
+  [1928,"日本・朝鮮・中国","張作霖爆殺事件","関東軍が奉天軍閥の張作霖を爆殺"],
+  [1930,"日本・朝鮮・中国","ロンドン海軍軍縮条約","補助艦の保有量を制限。軍部は軟弱外交と批判"],
+  [1930,"日本・朝鮮・中国","金輸出解禁（井上財政）","金本位制へ復帰。緊縮財政と企業合理化"],
+  [1930,"日本・朝鮮・中国","昭和恐慌","金解禁と世界恐慌が重なり、都市も農村も大不況"],
+  [1931,"日本・朝鮮・中国","柳条湖事件","関東軍が南満州鉄道を爆破し、中国軍の仕業とする",1],
+  [1932,"日本・朝鮮・中国","満洲国の建国","清朝最後の皇帝溥儀を執政とする傀儡政権"],
+  [1932,"日本・朝鮮・中国","五・一五事件","海軍青年将校が犬養毅首相を暗殺"],
+  [1932,"日本・朝鮮・中国","リットン調査団","国際連盟が派遣。満洲国の正統性を認めず"],
+  [1933,"日本・朝鮮・中国","日本が国際連盟を脱退","42対1で撤退勧告案が可決されたあと"],
+  [1936,"日本・朝鮮・中国","二・二六事件","陸軍青年将校が首相官邸などを襲撃"],
+  [1937,"日本・朝鮮・中国","盧溝橋事件","北京郊外で日中両軍が衝突 → 日中戦争（〜1945）",1],
+  [1937,"日本・朝鮮・中国","第2次国共合作","抗日民族統一戦線。国民政府は重慶へ移り抗戦"]
+].map((r,i)=>[r,i]).sort((a,b)=>a[0][0]-b[0][0]||a[1]-b[1]).map(x=>x[0]);
 
 /* ---------- 年表の詳しい説明（プリントの内容から）----------
    キーは年表の見出し。[まとめの章, 説明の行...]。[語] は赤シートで隠れる */
@@ -656,6 +984,36 @@ const DETAIL = {
 };
 
 /* ---------- 穴埋めデータ ---------- */
+Object.assign(DETAIL,{
+  "義和団戦争（〜1901）":["chuka","敗北した[清朝]政府は、本格的な改革を進める","しかし政府への不信が強まり、[漢民族]による革命運動が広がる","→ [辛亥革命]へ"],
+  "辛亥革命":["chuka","1911年に勃発","翌1912年、[清朝]は滅亡","[孫文]を臨時大総統とする[中華民国]が成立"],
+  "中華民国の成立":["chuka","[孫文]が臨時大総統になる","しかし革命を主導した人々は主導権を失い、[袁世凱]が実権をにぎる","政治的混乱が続く → この不安定さをねらって日本が[二十一か条の要求]"],
+  "中国国民党の結成":["chuka","[孫文]が組織した（1919年）"],
+  "戦後恐慌":["chuka","大戦後、アジア市場に[ヨーロッパ商品]が復活","日本は[輸入超過]に → 戦後恐慌が発生（1920年）"],
+  "中国共産党の結成":["chuka","[陳独秀]が創立（1921年）","[コミンテルン]（ソ連）の支持を受けた"],
+  "関東大震災":["chuka","1923年","[震災手形]の取立てを一定期間猶予する[支払猶予令]を出す"],
+  "第1次国共合作（〜1927）":["chuka","国民党と共産党が協力した（1924〜27年）","これまでの課題：国内が[分裂]し、[列強]や[軍閥]に対抗できない","理由：中国を[統一]するために、列強や軍閥に対抗する必要があったから"],
+  "孫文の死去":["chuka","国民党では[蒋介石]が指導権をにぎる","資本家の支持を受け、[反共産主義]の立場"],
+  "普通選挙法の成立":["chuka","1925年成立・[1928]年実施","男子の[普通選挙]により[二大政党制]が成立"],
+  "北伐":["chuka","1926年、[蒋介石]が軍事力を背景に中国統一をめざして始めた","スローガンは[打倒軍閥]"],
+  "上海クーデタ":["chuka","1927年、蒋介石が起こした[反共]クーデタ","→ [第1次国共合作]の崩壊"],
+  "金融恐慌":["chuka","1927年","不良債権化した[震災手形]が原因で、銀行への[取り付け騒ぎ]が発生","[支払猶予令]と[日本銀行]の巨額融資で恐慌は沈静化","一時回避にとどまり、[重化学工業]の国際競争力不足などで貿易収支は悪化"],
+  "張作霖爆殺事件":["chuka","1928年、[関東軍]が奉天軍閥の[張作霖]を爆殺","日本は張作霖を利用して満洲での支配を強めようとしていた","息子の[張学良]は日本に対抗するため[南京国民政府]に従う（＝国民党による中国統一）","→ 満洲の権益確保をねらう日本と対立"],
+  "ロンドン海軍軍縮条約":["chuka","英米日などが[補助艦]の保有量を制限した条約（1930年）","軍部は[軟弱外交]として批判","政治家は財政難から軍縮を進めたが、軍部は満洲進出をねらい軍備を保ちたかった（考え）"],
+  "金輸出解禁（井上財政）":["chuka","[金輸出解禁]＝[金本位制]（金兌換）への復帰。欧米諸国と対等な地位をめざす","[緊縮]財政と[企業合理化]を進める（合理化 → 吸収合併 → 競争が激しくなる）","1930年に断行"],
+  "昭和恐慌":["chuka","[金解禁]（円高で輸出減・輸入増）と[世界恐慌]が重なって発生","都市部：製品の価格暴落 → 企業の倒産 → [失業者]の増加","農村部：農作物価格の下落、[生糸]の輸出激減 → [繭価]の暴落"],
+  "柳条湖事件":["chuka","1931年","[関東軍]が[南満州鉄道（満鉄）]を爆破 → [中国軍]の仕業とする","軍部の主張：[自衛権]の発動で、[不戦条約]の精神に反しない"],
+  "満洲国の建国":["chuka","清朝最後の皇帝[溥儀]を[執政]とする[傀儡政権]","「[五族協和]」（日本・満洲・漢・朝鮮・蒙古が仲良し）と宣伝","首相[犬養毅]は満洲国を認めなかった"],
+  "五・一五事件":["chuka","1932年、[海軍]青年将校が首相[犬養毅]を暗殺","[斎藤実]内閣（海軍出身）は世論に押され、[満洲国]を承認","→ [軍部]の発言力が高まる"],
+  "リットン調査団":["chuka","国際連盟が中国側の提訴を受けて派遣（報告は1932年）","日本の軍事行動を[自衛]とは認めない。満洲国は民族の自発的な独立運動で成立したものではない","[中国の主権]のもとで[自治政府]を提案。日本の利益も承認","総会で日本軍の撤退などを勧告する決議案が[42対1]で可決"],
+  "日本が国際連盟を脱退":["chuka","1933年","撤退勧告が[42対1]で可決されたあと脱退 → 日本の[国際的孤立]が強まる"],
+  "二・二六事件":["chuka","1936年、[陸軍]青年将校が首相官邸などを襲撃","→ [軍部]の発言力がさらに高まる"],
+  "盧溝橋事件":["chuka","1937年7月、[北京]郊外で日中両軍が衝突","日本の新聞：「中国の[不法射撃]により日本は[反撃]をした」","→ [日中戦争]（1937〜45）へ"],
+  "第2次国共合作":["chuka","1937年9月、[抗日民族統一戦線]","中国が強く抵抗できた理由①：国民党と共産党が[協力]","理由②：[米・英・ソ]が東南アジア経由で物資を支援（[援蒋ルート]）","国民政府は首都を[南京]→[武漢]→[重慶]に移して徹底抗戦"]
+});
+DETAIL["ナチ党、総選挙で第1党に"].push("このとき[共産党]も勢力を伸ばした","[資本家]や[軍部]は、共産党への対抗勢力としてナチ党に期待（→ ヒトラーが首相に）");
+DETAIL["ナチ党、総選挙で第2党に"].push("[中間層]がもともとナチ党を支持し、[労働者]にも広がる");
+
 const CLOZE = [
   ["versailles","1919年の[パリ講和会議]は、ウィルソンの[十四か条]の影響のもとで開かれた。"],
   ["versailles","パリ講和会議の中心はアメリカの[ウィルソン]、イギリスの[ロイド＝ジョージ]、フランスの[クレマンソー]だった。"],
@@ -696,7 +1054,45 @@ const CLOZE = [
   ["fascism","1933年3月の[全権委任法]で[立法権]が内閣に委任され、一党独裁体制が確立した。"],
   ["fascism","モンテスキューは『[法の精神]』で[三権分立]を説いた。"],
   ["fascism","1934年、ヒトラーは首相と大統領を兼ねる[総統]となった。"],
-  ["fascism","1936年、ドイツは[ラインラント]に進駐した。"]
+  ["fascism","1936年、ドイツは[ラインラント]に進駐した。"],
+  ["nazi","1929年の[世界恐慌]のあと、ドイツの[失業率]は急上昇した。"],
+  ["nazi","1932年のドイツの総選挙では、ナチ党とともに[共産党]も議席を伸ばした。"],
+  ["nazi","ナチ党の支持基盤は[中間層]にあったが、[労働者]にも支持を広げた。"],
+  ["nazi","[資本家]や軍部は、[共産党]への対抗勢力としてナチ党に期待した。"],
+  ["nazi","世界恐慌で政治・経済が[マイナス]になり、人々は[ナチ党]と[共産党]に期待した。"],
+  ["nazi","ヒトラーは[共産党]を排除して政権を掌握した。"],
+  ["nazi","ヒトラーは「全ての国民が車を」として[フォルクスワーゲン]を創業させ、[アウトバーン]を建設した。"],
+  ["nazi","アウトバーン建設などの[公共事業]は、[失業者]を助けるためでもあった。"],
+  ["nazi","宣伝大臣の[ゲッベルス]は、ラジオ・新聞・出版・映画などすべての[メディア]を監視統制した。"],
+  ["nazi","政治指導者が特定の情報を大衆に伝え、行動をある方向へ誘導することを[プロパガンダ]という。"],
+  ["nazi","ヒトラーのポスターは、[偉大さ]や[強さ]を伝えようとした。"],
+  ["nazi","少女と交流するヒトラーの写真は、ヒトラーの[やさしさ]をアピールする宣伝になった。"],
+  ["nazi","ヒトラーは演説で、ごくわずかなポイントを[繰り返し]スローガンのように使う必要があると考えた。"],
+  ["chuka","1911年の[辛亥革命]で清朝が滅び、[孫文]を臨時大総統とする[中華民国]が成立した。"],
+  ["chuka","孫文の死後、国民党では[蒋介石]が指導権をにぎった。"],
+  ["chuka","1924〜27年、国民党と共産党は[第1次国共合作]で協力した。"],
+  ["chuka","1926年、蒋介石は中国統一をめざして[北伐]を始めた。"],
+  ["chuka","1927年、蒋介石は[上海クーデタ]を起こし、第1次国共合作は崩壊した。"],
+  ["chuka","1928年、関東軍は奉天軍閥の[張作霖]を爆殺した。"],
+  ["chuka","張作霖の息子の[張学良]は、日本に対抗するため[南京国民政府]に従った。"],
+  ["chuka","1925年に成立した[普通選挙法]により、二大政党制が成立した。"],
+  ["chuka","大戦後、ヨーロッパ商品がアジア市場に復活し、1920年に[戦後恐慌]が発生した。"],
+  ["chuka","関東大震災のあと、[震災手形]の取立てを猶予する[支払猶予令]が出された。"],
+  ["chuka","1927年、不良債権化した震災手形が原因で[金融恐慌]が起こった。"],
+  ["chuka","[井上財政]は[金輸出解禁]をめざし、緊縮財政と企業合理化を進めた。"],
+  ["chuka","1930年の金解禁と[世界恐慌]が重なり、[昭和恐慌]が起こった。"],
+  ["chuka","昭和恐慌で農村では[生糸]の輸出が激減し、[繭価]が暴落した。"],
+  ["chuka","英米日が補助艦の保有量を制限した[ロンドン海軍軍縮条約]を、軍部は[軟弱外交]と批判した。"],
+  ["chuka","1931年、関東軍が[南満州鉄道]を爆破した[柳条湖事件]から満洲事変が始まった。"],
+  ["chuka","1932年、清朝最後の皇帝[溥儀]を執政とする[満洲国]が建国された。"],
+  ["chuka","1932年、海軍青年将校が首相の[犬養毅]を暗殺した[五・一五事件]が起こった。"],
+  ["chuka","[斎藤実]内閣は世論に押されて[満洲国]を承認した。"],
+  ["chuka","国際連盟は中国の提訴を受けて[リットン調査団]を派遣した。"],
+  ["chuka","国際連盟総会で日本軍の撤退を勧告する案が[42対1]で可決され、日本は1933年に国際連盟を[脱退]した。"],
+  ["chuka","1936年、陸軍青年将校が首相官邸などを襲撃した[二・二六事件]が起こった。"],
+  ["chuka","1937年7月、北京郊外で[盧溝橋事件]が起こり、[日中戦争]へ進んだ。"],
+  ["chuka","1937年9月、国民党と共産党は[第2次国共合作]（抗日民族統一戦線）を結んだ。"],
+  ["chuka","国民政府は首都を南京から[武漢]、さらに[重慶]に移して抗戦した。"]
 ];
 
 /* ---------- 一問一答データ ---------- */
@@ -757,7 +1153,71 @@ const QA = [
   ["fascism","立法権を内閣に委任し、一党独裁を確立した法律は？","全権委任法"],
   ["fascism","全権委任法によって崩れた、モンテスキューの考えは？","三権分立"],
   ["fascism","1934年、首相と大統領を兼ねたヒトラーの地位は？","総統（フューラー）"],
-  ["fascism","ヒトラーとムッソリーニの共通点は？","大勢の前で国民の支持を得た独裁者（民主主義の中から誕生）"]
+  ["fascism","ヒトラーとムッソリーニの共通点は？","大勢の前で国民の支持を得た独裁者（民主主義の中から誕生）"],
+  ["nazi","資料2の工業生産で、1929〜1935年に一貫して伸びた国は？","ソ連"],
+  ["nazi","工業生産が1932年に1929年のほぼ半分まで落ち込んだ2国は？","アメリカ・ドイツ"],
+  ["nazi","1932年の総選挙でナチ党とともに議席を伸ばした政党は？","共産党"],
+  ["nazi","ナチ党の支持基盤だった層は？","中間層","のち労働者にも広がった"],
+  ["nazi","資本家や軍部がナチ党に期待した理由は？","共産党への対抗勢力になるから"],
+  ["nazi","世界恐慌のあと、ドイツの人々が期待した2つの政党は？","ナチ党と共産党"],
+  ["nazi","ヒトラーが政権をにぎるために排除した政党は？","共産党"],
+  ["nazi","「全ての国民が車を」と、ヒトラーが育成した産業と建設した高速道路網は？","フォルクスワーゲン（国民車）・アウトバーン"],
+  ["nazi","アウトバーン建設などの公共事業の目的は？","失業者を助けること"],
+  ["nazi","ナチスの宣伝大臣は？","ゲッベルス"],
+  ["nazi","政治指導者が特定の情報を大衆に伝え、行動を誘導することは？","プロパガンダ"],
+  ["nazi","ナチスが監視統制したメディアは？","ラジオ・新聞・出版・映画（全てのメディア）"],
+  ["nazi","ヒトラーのポスターが訴えたことは？","偉大さ・強さ"],
+  ["nazi","少女と交流するヒトラーの写真のねらいは？","ヒトラーのやさしさのアピール（宣伝効果）"],
+  ["nazi","ヒトラーが演説で大切にした方法は？","ごくわずかなポイントをスローガンのように繰り返す"],
+  ["nazi","ナチスが大衆の心をつかむために使った手段は？","写真・ラジオ・ポスターなどの宣伝と、演説"],
+  ["chuka","1912年、孫文を臨時大総統として成立した国は？","中華民国"],
+  ["chuka","清朝が滅亡するきっかけとなった1911年の革命は？","辛亥革命"],
+  ["chuka","革命を主導した孫文らが主導権を失ったあと、実権をにぎった人物は？","袁世凱"],
+  ["chuka","1919年、孫文が組織した政党は？","中国国民党"],
+  ["chuka","1921年、陳独秀が創立した政党は？","中国共産党","コミンテルン（ソ連）の支持"],
+  ["chuka","1924年、国民党と共産党が協力した体制は？","第1次国共合作"],
+  ["chuka","国民党と共産党が協力した理由は？","中国を統一するため、列強や軍閥に対抗する必要があったから"],
+  ["chuka","孫文の死後、国民党の指導権をにぎった人物は？","蒋介石"],
+  ["chuka","1926年、蒋介石が中国統一をめざして始めた軍事行動は？","北伐"],
+  ["chuka","1927年、蒋介石が共産党を弾圧した反共クーデタは？","上海クーデタ","第1次国共合作が崩壊"],
+  ["chuka","1928年、関東軍が爆殺した奉天軍閥の指導者は？","張作霖"],
+  ["chuka","日本に対抗するため南京国民政府に従った、張作霖の息子は？","張学良"],
+  ["chuka","1925年に成立し、1928年に実施された選挙制度は？","普通選挙（男子）"],
+  ["chuka","大戦景気で日本は債務国から何になった？","債権国"],
+  ["chuka","大戦後、ヨーロッパ商品が復活して起きた1920年の恐慌は？","戦後恐慌"],
+  ["chuka","関東大震災のあと取立てを猶予された手形は？","震災手形"],
+  ["chuka","震災手形が不良債権化して銀行に取り付け騒ぎが起きた恐慌は？","金融恐慌","1927年"],
+  ["chuka","金融恐慌のとき出された、支払いを猶予する命令は？","支払猶予令"],
+  ["chuka","1930年、井上財政で実施された政策は？","金輸出解禁（金本位制への復帰）"],
+  ["chuka","井上財政の財政方針は？","緊縮財政（と企業合理化）"],
+  ["chuka","金解禁と世界恐慌が重なって起きた不況は？","昭和恐慌"],
+  ["chuka","昭和恐慌で農村に起きたことは？","農作物価格の下落、生糸の輸出激減、繭価の暴落"],
+  ["chuka","英米日が補助艦の保有量を制限した1930年の条約は？","ロンドン海軍軍縮条約"],
+  ["chuka","ロンドン海軍軍縮条約を、軍部はどう批判した？","軟弱外交"],
+  ["chuka","1931年、関東軍が南満州鉄道を爆破した事件は？","柳条湖事件"],
+  ["chuka","柳条湖事件のあと、関東軍は爆破を誰の仕業とした？","中国軍"],
+  ["chuka","1932年に建国された、溥儀を執政とする国は？","満洲国"],
+  ["chuka","満洲国の執政となった清朝最後の皇帝は？","溥儀"],
+  ["chuka","満洲国のように、実際は他国に操られる政権を何という？","傀儡政権"],
+  ["chuka","満洲国のポスターが描いた「五族」の関係は？","日本・満洲・漢民族・朝鮮・蒙古が仲良く協力"],
+  ["chuka","満洲事変前の東大生の意識調査で、最も多かった回答は？","直ちに武力行使すべき（52％）"],
+  ["chuka","満洲国を認めなかった首相は？","犬養毅"],
+  ["chuka","1932年、海軍青年将校が犬養毅首相を暗殺した事件は？","五・一五事件"],
+  ["chuka","五・一五事件のあと、世論に押され満洲国を承認した内閣は？","斎藤実内閣"],
+  ["chuka","1936年、陸軍青年将校が首相官邸などを襲撃した事件は？","二・二六事件"],
+  ["chuka","五・一五事件と二・二六事件のあと、どうなった？","軍部の発言力が高まった"],
+  ["chuka","国際連盟が中国側の提訴を受けて派遣した調査団は？","リットン調査団"],
+  ["chuka","リットン報告は、日本の軍事行動を自衛と認めた？","認めなかった"],
+  ["chuka","リットン報告が提案した満洲の統治は？","中国の主権のもとでの自治政府"],
+  ["chuka","国際連盟総会で、日本軍の撤退を勧告する案の票数は？","42対1"],
+  ["chuka","日本が国際連盟を脱退した年は？","1933年"],
+  ["chuka","1937年7月、北京郊外で日中両軍が衝突した事件は？","盧溝橋事件"],
+  ["chuka","盧溝橋事件から本格化した戦争は？","日中戦争（1937〜45）"],
+  ["chuka","盧溝橋事件を日本の新聞はどう伝えた？","中国の不法射撃に日本軍が反撃した"],
+  ["chuka","1937年9月に成立した、中国の協力体制は？","第2次国共合作（抗日民族統一戦線）"],
+  ["chuka","中国が日本に強力に抵抗できた理由は？","①国民党と共産党の協力 ②米・英・ソが東南アジア経由で支援"],
+  ["chuka","米・英・ソが中国を支援した輸送路は？","援蒋ルート"],
+  ["chuka","国民政府の首都の移転順は？","南京 → 武漢 → 重慶"]
 ];
 
 /* ---------- ユーティリティ ---------- */
@@ -774,7 +1234,7 @@ function chOptions(sel){
 }
 
 /* ---------- ルーティング ---------- */
-const VIEWS = ["summary","timeline","cloze","qa"];
+const VIEWS = ["summary","timeline","cloze","qa","quiz"];
 function route(){
   const h = location.hash.slice(1);
   let v = VIEWS.includes(h) ? h : (h.startsWith("ch-") ? "summary" : "summary");
@@ -890,8 +1350,79 @@ $("#qaMode").addEventListener("change",newDeck);
 $("#qaReset").addEventListener("click",()=>{ if(confirm("「覚えた」の記録をすべて消しますか？")){known=new Set(); store.set("rekiso-known",[]); newDeck();} });
 
 /* ---------- 初期化 ---------- */
-chOptions($("#clozeCh")); chOptions($("#qaCh"));
-renderTL(); renderCloze(); newDeck();
+chOptions($("#clozeCh")); chOptions($("#qaCh")); chOptions($("#qzCh"));
+
+/* ---------- 解く（4択） ---------- */
+const QOVR=[["5：5：3",["5：3：3","10：6：4","5：5：5"]],["42対1",["40対3","42対2","1対42"]]];
+let qzWrong=new Set(store.get("rekiso-wrong",[]));
+let qz=null;
+const isYear=t=>/^\d{4}年$/.test(t);
+function qOptions(i){
+  const [c,q,a]=QA[i]; let ds;
+  const ov=QOVR.find(o=>a.startsWith(o[0]));
+  if(ov) ds=ov[1];
+  else if(isYear(a)){const y=+a.slice(0,4); ds=shuffle([-3,-2,-1,1,2,3]).slice(0,3).map(d=>(y+d)+"年");}
+  else{
+    const L=a.length;
+    const cand=[...new Set(QA.filter((x,j)=>j!==i&&!isYear(x[2])).map(x=>x[2]))].filter(t=>t!==a&&!t.includes(a)&&!a.includes(t));
+    ds=cand.map(t=>({t,s:Math.abs(t.length-L)/(L+6)+(QA.some(x=>x[2]===t&&x[0]===c)?0:.5)+Math.random()*.45}))
+      .sort((x,y)=>x.s-y.s).slice(0,3).map(x=>x.t);
+  }
+  return shuffle([{t:a,v:1},...ds.map(t=>({t,v:0}))]);
+}
+function qzStart(){
+  const ch=$("#qzCh").value;
+  const idx=QA.map((q,i)=>i).filter(i=>ch==="all"||QA[i][0]===ch);
+  const w=idx.filter(i=>qzWrong.has(i));
+  qz=null;
+  $("#qzBox").innerHTML=`<div class="card"><div class="meta"><span>${ch==="all"?"すべての単元":CH[ch]}</span><span>${idx.length}問</span></div>
+   <div class="qq">何問に挑戦しますか？</div>
+   <div class="row">${[10,20].filter(n=>n<idx.length).map(n=>`<button class="btn main" data-n="${n}">${n}問</button>`).join("")}<button class="btn main" data-n="0">全部（${idx.length}問）</button></div>
+   ${w.length?`<div class="row" style="margin-top:10px"><button class="btn" data-w="1">前に間違えた問題だけ（${w.length}問）</button></div>`:""}</div>`;
+}
+function qzRun(list){qz={items:list,i:0,score:0,miss:[]}; qzQ();}
+function qzQ(){
+  const box=$("#qzBox");
+  if(qz.i>=qz.items.length){
+    const n=qz.items.length;
+    box.innerHTML=`<div class="card" style="text-align:center"><div class="ans" style="font-size:2rem">${qz.score} / ${n}</div>
+    <p>${qz.score===n?"全問正解！":"正答率 "+Math.round(qz.score/n*100)+"％"}</p>
+    ${qz.miss.length?`<ul class="qmiss">${qz.miss.map(i=>`<li>${esc(QA[i][1])}<b>答え：${esc(QA[i][2])}</b></li>`).join("")}</ul>`:""}
+    <div class="qbtns">${qz.miss.length?'<button class="btn main" id="qzMiss">間違えた問題をもう一度</button>':""}<button class="btn" id="qzAgain">もう一回</button><button class="btn" id="qzBack">出題数を選びなおす</button></div></div>`;
+    if(qz.miss.length) $("#qzMiss").onclick=()=>qzRun(shuffle(qz.miss));
+    $("#qzAgain").onclick=()=>qzRun(shuffle(qz.items));
+    $("#qzBack").onclick=qzStart;
+    window.scrollTo(0,0); return;
+  }
+  const i=qz.items[qz.i], [c,q,a,note]=QA[i], opts=qOptions(i);
+  box.innerHTML=`<div class="progress"><span style="width:${qz.i/qz.items.length*100}%"></span></div>
+   <div class="card" id="qzCard"><div class="meta"><span>${CH[c]}</span><span>${qz.i+1} / ${qz.items.length}</span></div>
+   <div class="qq">${esc(q)}</div>
+   <div class="qopts">${opts.map((o,k)=>`<button class="qopt" data-k="${k}">${esc(o.t)}</button>`).join("")}</div>
+   <div id="qzFb"></div></div>`;
+  $("#qzCard").onclick=e=>{
+    const b=e.target.closest(".qopt"); if(!b||$("#qzCard").classList.contains("qlock")) return;
+    $("#qzCard").classList.add("qlock");
+    const o=opts[+b.dataset.k], ok=!!o.v;
+    $("#qzCard").querySelectorAll(".qopt").forEach((x,k)=>{if(opts[k].v)x.classList.add("right")});
+    if(ok){qz.score++; qzWrong.delete(i);} else {b.classList.add("bad"); qz.miss.push(i); qzWrong.add(i);}
+    store.set("rekiso-wrong",[...qzWrong]);
+    $("#qzFb").innerHTML=`<div class="qfb ${ok?"ok":"ng"}">${ok?"正解！":"不正解"}</div>${note?`<div class="stat">${esc(note)}</div>`:""}
+     <div class="qbtns"><button class="btn main" id="qzNext">${qz.i+1>=qz.items.length?"結果を見る":"次の問題へ"}</button></div>`;
+    $("#qzNext").onclick=()=>{qz.i++; qzQ(); window.scrollTo(0,0);};
+    $("#qzNext").scrollIntoView({block:"nearest"});
+  };
+}
+$("#qzBox").addEventListener("click",e=>{
+  const b=e.target.closest("button[data-n],button[data-w]"); if(!b) return;
+  const ch=$("#qzCh").value;
+  const idx=QA.map((q,i)=>i).filter(i=>ch==="all"||QA[i][0]===ch);
+  if(b.dataset.w) return qzRun(shuffle(idx.filter(i=>qzWrong.has(i))));
+  const n=+b.dataset.n, p=shuffle(idx); qzRun(n?p.slice(0,n):p);
+});
+$("#qzCh").addEventListener("change",qzStart);
+
+renderTL(); renderCloze(); newDeck(); qzStart();
 if(store.get("rekiso-sheet",false)) setSheet(true);
 route();
 </script>
