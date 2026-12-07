@@ -286,16 +286,9 @@ body.sum-on.scrolled .totop{display:block}
     <ol class="lslist" id="lsList"></ol>
   </div>
 </main>
-<footer>歴史総合 授業プリントをもとに作成した自習用の一問一答（<a href="../">まとめサイト</a>）</footer>
+<footer>歴史総合 授業プリント（第3章⑥大衆の政治参加・⑦消費社会と大衆文化）の一問一答（<a href="../">まとめサイト</a>）</footer>
 <script>
 const CH = {
-  versailles:"ヴェルサイユ・ワシントン体制",
-  asia:"アジアのナショナリズム",
-  usa:"アメリカの繁栄とその陰",
-  crisis:"世界恐慌の時代",
-  fascism:"ファシズムの伸長",
-  nazi:"ナチスはなぜ支持された？",
-  chuka:"日中戦争への道",
   taishu:"大衆の政治参加",
   shohi:"消費社会と大衆文化"
 };
@@ -486,7 +479,7 @@ const QA = [
   ["shohi", "ラジオの受信契約数が100万件をこえた年は？", "1932年"],
   ["shohi", "1893年に出された言論統制の法律は？", "出版法"],
   ["shohi", "1909年に出された言論統制の法律は？", "新聞紙法"]
-];
+].filter(q=>q[0]==="taishu"||q[0]==="shohi");
 
 const $ = s => document.querySelector(s);
 const store = {
@@ -509,7 +502,7 @@ function route(){
   window.scrollTo(0,0);
 }
 window.addEventListener("hashchange",route);
-let known = new Set(store.get("rekiso-known",[]));
+let known = new Set(store.get("rekiso-anki-known",[]));
 let deck = [], pos = 0, revealed = false;
 function pool(){
   const ch=$("#qaCh").value, mode=$("#qaMode").value;
@@ -540,7 +533,7 @@ function renderQA(){
   box.querySelector(".card").onclick=e=>{ if(e.target.closest("button")) return; revealed=!revealed; renderQA(); };
   box.querySelector(".card").style.cursor="pointer";
   if(revealed){
-    $("#qaYes").onclick=()=>{known.add(i); store.set("rekiso-known",[...known]); pos++; revealed=false; renderQA();};
+    $("#qaYes").onclick=()=>{known.add(i); store.set("rekiso-anki-known",[...known]); pos++; revealed=false; renderQA();};
     $("#qaNo").onclick=()=>{deck.push(i); pos++; revealed=false; renderQA();};
   } else $("#qaShow").onclick=()=>{revealed=true; renderQA();};
 }
@@ -548,13 +541,13 @@ $("#qaCh").addEventListener("change",newDeck);
 $("#qaMode").addEventListener("change",newDeck);
 $("#qaOrder").addEventListener("change",newDeck);
 $("#qaDir").addEventListener("change",renderQA);
-$("#qaReset").addEventListener("click",()=>{ if(confirm("「覚えた」の記録をすべて消しますか？")){known=new Set(); store.set("rekiso-known",[]); newDeck();} });
+$("#qaReset").addEventListener("click",()=>{ if(confirm("「覚えた」の記録をすべて消しますか？")){known=new Set(); store.set("rekiso-anki-known",[]); newDeck();} });
 
 
 
 /* ---------- 解く（4択） ---------- */
 const QOVR=[["5：5：3",["5：3：3","10：6：4","5：5：5"]],["42対1",["40対3","42対2","1対42"]]];
-let qzWrong=new Set(store.get("rekiso-wrong",[]));
+let qzWrong=new Set(store.get("rekiso-anki-wrong",[]));
 let qz=null;
 const isYear=t=>/^\d{4}年$/.test(t);
 function qOptions(i){
@@ -606,7 +599,7 @@ function qzQ(){
     const o=opts[+b.dataset.k], ok=!!o.v;
     $("#qzCard").querySelectorAll(".qopt").forEach((x,k)=>{if(opts[k].v)x.classList.add("right")});
     if(ok){qz.score++; qzWrong.delete(i);} else {b.classList.add("bad"); qz.miss.push(i); qzWrong.add(i);}
-    store.set("rekiso-wrong",[...qzWrong]);
+    store.set("rekiso-anki-wrong",[...qzWrong]);
     $("#qzFb").innerHTML=`<div class="qfb ${ok?"ok":"ng"}">${ok?"正解！":"不正解"}</div>${note?`<div class="stat">${esc(note)}</div>`:""}
      <div class="qbtns"><button class="btn main" id="qzNext">${qz.i+1>=qz.items.length?"結果を見る":"次の問題へ"}</button></div>`;
     $("#qzNext").onclick=()=>{qz.i++; qzQ(); window.scrollTo(0,0);};
